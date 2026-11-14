@@ -14,6 +14,8 @@ from pathlib import Path
 import shutil
 import subprocess
 import tarfile
+import tempfile
+import textwrap
 import unittest
 import zipfile
 
@@ -30,7 +32,8 @@ class SmokeRoutingTests(unittest.TestCase):
         scripts = self.repo / "scripts"
         scripts.mkdir(parents=True)
         for name in ["install.sh", "installer-smoke.sh", "no-network-smoke.sh",
-                     "verify_stable_release.py", "verify_stable_authority.py"]:
+                     "verify_stable_release.py", "verify_stable_authority.py",
+                     "clean-machine-trials.sh", "verify_clean_machine_evidence.py"]:
             shutil.copyfile(Path(__file__).with_name(name), scripts / name)
         key = self.fixture.key
         fingerprint = hashlib.sha256(base64.b64decode(key)).hexdigest()
@@ -123,6 +126,121 @@ else: sys.exit(2)
         result = self.run_smoke("no-network-smoke.sh", "--binary-only")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertNotIn("installer smoke passed", result.stdout)
+
+    @staticmethod
+    def workflow_step(filename, name):
+        workflow = Path(__file__).resolve().parents[1] / ".github/workflows" / filename
+        step = workflow.read_text().split(
+            f"      - name: {name}\n", 1)[1]
+        step = step.split("\n      - ", 1)[0]
+        command = step.split("        run:", 1)[1].strip("\n")
+        if command.lstrip().startswith("|\n"):
+            command = textwrap.dedent(command.split("\n", 1)[1])
+        else:
+            command = command.strip()
+        return command
+
+    def run_ci_offline_step(self, **environment):
+        command = self.workflow_step("ci.yml", "Exercise the candidate with networking disabled")
+        target = self.repo / "target/release"
+        target.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(self.binary, target / "hsum")
+        (target / "hsum").chmod(0o700)
+        return subprocess.run(["bash", "-euc", command], cwd=self.repo,
+            env={**self.env, **environment}, capture_output=True, text=True, timeout=60)
+
+    def test_ordinary_ci_can_test_unsigned_stable_without_claiming_installation(self):
+        result = self.run_ci_offline_step()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn("installer smoke passed", result.stdout)
+        result = self.run_ci_offline_step(HSUM_TEST_RELEASE_EXIT="23")
+        self.assertEqual(result.returncode, 23)
+
+    def test_ordinary_ci_keeps_alpha_installer_and_propagates_its_failure(self):
+        manifest = self.repo / "Cargo.toml"
+        manifest.write_text(manifest.read_text().replace('version = "0.1.0"',
+                                                        'version = "0.1.0-alpha.4"'))
+        (self.repo / "scripts/installer-smoke.sh").write_text(
+            '#!/bin/bash\necho alpha-installer-path\nexit "${HSUM_TEST_INSTALLER_EXIT:-0}"\n')
+        result = self.run_ci_offline_step()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("alpha-installer-path", result.stdout)
+        result = self.run_ci_offline_step(HSUM_TEST_INSTALLER_EXIT="29")
+        self.assertEqual(result.returncode, 29)
+
+    def test_signed_workflow_runs_five_trials_and_refuses_failure_or_wrong_version(self):
+        command = self.workflow_step("release-stable.yml", "Run five trials on the authenticated native binary")
+        subprocess.run(["git", "init", "-q", str(self.repo)], check=True)
+        subprocess.run(["git", "add", "."], cwd=self.repo, check=True)
+        subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                        "commit", "-qm", "fixture"], cwd=self.repo, check=True)
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.repo, text=True).strip()
+        (self.repo / "extracted").mkdir()
+        shutil.copy2(self.binary, self.repo / "extracted/hsum")
+        (self.repo / "scripts/release-smoke.sh").write_text('''#!/bin/bash
+exit_code="${HSUM_TEST_RELEASE_EXIT:-0}"
+if [ "$exit_code" != 0 ]; then exit "$exit_code"; fi
+echo first_init_seconds=0
+echo first_cli_citation_seconds=0
+echo mcp_round_trip_seconds=1
+echo release smoke passed
+''')
+        def run_step(**extra):
+            evidence = Path(tempfile.mkdtemp(dir=self.root, prefix="native-trials-"))
+            env = {**self.env, "RUNNER_TEMP": str(evidence), "EXPECTED_COMMIT": commit,
+                   "RELEASE_TAG": "v0.1.0", "GITHUB_RUN_ID": "123", "GITHUB_RUN_ATTEMPT": "1", **extra}
+            result = subprocess.run(["bash", "-euc", command], cwd=self.repo, env=env,
+                                    capture_output=True, text=True, timeout=60)
+            return result, evidence
+        result, evidence = run_step()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = json.loads((evidence / "signed-clean-machine/report.json").read_text())
+        self.assertEqual(len(report["trials"]), 5)
+        self.assertEqual(report["candidate"]["sha256"], hashlib.sha256(self.binary.read_bytes()).hexdigest())
+        self.assertEqual(report["candidate"]["source_commit_sha"], commit)
+        collected = self.repo / "verified-trials"
+        collected.mkdir()
+        shutil.copytree(evidence / "signed-clean-machine", collected / "darwin")
+        self.tool("uname", '#!/bin/bash\ncase "$1" in -s) echo Linux;; -m) echo x86_64;; esac\n')
+        result, evidence = run_step()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        shutil.copytree(evidence / "signed-clean-machine", collected / "linux")
+        publisher = self.workflow_step("release-stable.yml", "Require both five-trial native reports before publication")
+        def verify_pair():
+            return subprocess.run(["bash", "-euc", publisher], cwd=self.repo,
+                env={**self.env, "EXPECTED_COMMIT": commit, "GITHUB_RUN_ID": "123"},
+                capture_output=True, text=True, timeout=60)
+        result = verify_pair()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        linux_report = collected / "linux/report.json"
+        original = linux_report.read_text()
+        changed = json.loads(original)
+        changed["candidate"]["source_commit_sha"] = "f" * 40
+        linux_report.write_text(json.dumps(changed))
+        result = verify_pair()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("source_commit_sha", result.stderr)
+        linux_report.unlink()
+        result = verify_pair()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("exactly two native reports", result.stderr)
+        result, evidence = run_step(HSUM_TEST_RELEASE_EXIT="23")
+        self.assertEqual(result.returncode, 23)
+        self.assertFalse((evidence / "signed-clean-machine/report.json").exists())
+        result, _ = run_step(RELEASE_TAG="v0.1.1")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("signed trial version mismatch", result.stderr)
+        harness = self.repo / "scripts/clean-machine-trials.sh"
+        harness.write_text(harness.read_text() + '''
+python3 - "$2/report.json" <<'PY'
+import json,pathlib,sys
+p=pathlib.Path(sys.argv[1]); r=json.loads(p.read_text())
+r['candidate']['sha256']='f'*64; p.write_text(json.dumps(r))
+PY
+''')
+        result, _ = run_step()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("signed trial binary mismatch", result.stderr)
 
 
 if __name__ == "__main__":

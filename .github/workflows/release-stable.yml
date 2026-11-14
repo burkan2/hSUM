@@ -445,6 +445,27 @@ jobs:
           bash scripts/release-smoke.sh "$PWD/extracted/hsum"
           bash scripts/installer-smoke.sh "$PWD/extracted/hsum" "$PWD/dist"
           bash scripts/no-network-smoke.sh "$PWD/extracted/hsum" "$PWD/dist"
+      - name: Run five trials on the authenticated native binary
+        run: |
+          set -euo pipefail
+          export HSUM_OFFLINE=1
+          export HSUM_CANDIDATE_COMMIT_SHA="$EXPECTED_COMMIT"
+          export HSUM_CANDIDATE_SOURCE_COMMIT_SHA="$EXPECTED_COMMIT"
+          export HSUM_CANDIDATE_BASE_COMMIT_SHA="$EXPECTED_COMMIT"
+          export HSUM_CANDIDATE_TREE_SHA="$(git rev-parse 'HEAD^{tree}')"
+          bash scripts/clean-machine-trials.sh "$PWD/extracted/hsum" "$RUNNER_TEMP/signed-clean-machine"
+          python3 - <<'PYTRIAL'
+          import hashlib,json,os,pathlib
+          report=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'signed-clean-machine/report.json').read_text())
+          assert report['candidate']['version']=='hsum '+os.environ['RELEASE_TAG'].removeprefix('v'), 'signed trial version mismatch'
+          assert report['candidate']['sha256']==hashlib.sha256(pathlib.Path('extracted/hsum').read_bytes()).hexdigest(), 'signed trial binary mismatch'
+          PYTRIAL
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stable-clean-machine-evidence-${{ matrix.target }}
+          path: ${{ runner.temp }}/signed-clean-machine
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v7
         with:
           name: stable-draft-verification-${{ matrix.target }}
@@ -501,6 +522,19 @@ jobs:
         with:
           pattern: stable-draft-verification-*
           path: verified-native
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: stable-clean-machine-evidence-*
+          path: verified-trials
+      - name: Require both five-trial native reports before publication
+        run: |
+          python3 scripts/verify_clean_machine_evidence.py \
+            --evidence-root verified-trials \
+            --checkout-sha "$EXPECTED_COMMIT" \
+            --source-sha "$EXPECTED_COMMIT" \
+            --base-sha "$EXPECTED_COMMIT" \
+            --tree-sha "$(git rev-parse 'HEAD^{tree}')" \
+            --run-id "$GITHUB_RUN_ID"
       - name: Verify every downloaded byte immediately before publication
         run: |
           set -euo pipefail

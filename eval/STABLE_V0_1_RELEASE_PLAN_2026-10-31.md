@@ -45,9 +45,9 @@ original Mac crash snapshot, recovered index, and all previous raw evidence.
   protected artifact-signing authority are **still outstanding**. GitHub lists
   no Actions secrets. This blocks stable publication, not implementation.
 - `.github/workflows/release.yml` explicitly accepts alpha tags only.
-- November 1: the user freed disk space; approximately 12 GiB is now available.
-  Original crash evidence and recovered index remain intact. Recheck capacity
-  before fresh native qualification; compact development builds remain enabled.
+- November 4: the user freed disk space; 15 GiB was available before the new
+  candidate build. Original crash evidence and recovered indexes remain intact.
+  Recheck capacity before fresh preparation; compact development builds remain enabled.
 - Mac cold-cache eviction requires local operator authentication. Prepare the
   exact launcher and evidence paths before requesting it; never collect a
   password in chat or waive the cold-cache gate.
@@ -126,3 +126,37 @@ original Mac crash snapshot, recovered index, and all previous raw evidence.
   broad-query medians 88 ->73 ->96ms improve, but high tail outliers and active
   macOS storage-management processes make this diagnostic only. Freeze for
   Linux diagnostic/combined Rust+C sanitizer CI next; full qualification waits.
+
+- November 3: `5ca552c` passes fresh Mac 100k qualification and Linux
+  million-passage stress. Linux ordinary lexical p95 118/117/116 ms fails
+  the unchanged <100 ms limit. All 4,500 observations and source/setup bindings
+  are independently recomputed; fresh Mac ingest and inference are recorded.
+- November 3–4: `1124336` implements the independently reviewed protected
+  stable draft/publish workflow, authority and environment checks, authenticated
+  installer/native verification routing and final asset-byte binding. All seven
+  standard workflows pass. Production signing credentials, key distribution,
+  protected environments and actual signed-artifact qualification remain open.
+- November 4: `b7086f9` implements bounded Rust lexical frontier selection
+  without SQLite score spooling. Independent review, full local contributor
+  checks, 35 optimized search tests and release smoke pass. Mac A/B/A preserves
+  all 900 complete results, but control drift prevents a reliable latency claim.
+  Linux diagnostic 41861893939 is pending. A clean Mac build has started;
+  select full fresh native qualification after reviewing the Linux diagnostic.
+
+- November 5: independently audited Linux diagnostic 41861893939 preserves all
+  684 results and 57 query summaries, with broad-query median 124/97/124 ms and
+  p95 135/99/128 ms. Full Linux 100k run 41919201638 and stress 41919206856 have
+  started on `b7086f9`. Fresh Mac preparation uses the clean saved binary
+  `44b759cc951090c771c31519295098c2f4a53d067ebeb433da3c59c76d896668`.
+  All source/model/launcher bindings pass; 12.34 GiB was free at launch.
+- November 5: Linux standard CI passes. Five hosted Mac jobs never acquired a
+  runner, with explicit capacity annotations; initial attempts are retained and
+  only those cancelled jobs are retried. Independent review also identified
+  ordinary CI's future stable-version unsigned/signed routing issue. A targeted
+  regression fails before the fix, all five routing tests pass afterward, and
+  independent review approves the fix without changing signed-release checks.
+- Remaining after performance: qualify pinned real clients on both targets,
+  reconcile final security/recovery/docs review, stage the final version and
+  references, then qualify actual signed assets with five-trial clean-machine,
+  upgrade/rollback and compromise-response evidence. Owner signing and registry
+  authority remain prerequisites; lexical-first needs no new superiority study.

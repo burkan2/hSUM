@@ -1461,11 +1461,9 @@ def run_drift(args: argparse.Namespace) -> dict[str, Any]:
         fixture = root / "fixture"
         data_dir = root / "data"
         cache_dir = root / "cache"
-        config_dir = root / "config"
         (fixture / "src").mkdir(parents=True)
         data_dir.mkdir()
         cache_dir.mkdir()
-        config_dir.mkdir()
         source = fixture / "src/policy.rs"
         before = "pub const RETRY_LIMIT: u32 = 3;\n"
         after = "pub const RETRY_LIMIT: u32 = 9;\n"
@@ -1475,7 +1473,7 @@ def run_drift(args: argparse.Namespace) -> dict[str, Any]:
             raise RuntimeError(str(git_init["stderr"]).strip())
 
         isolated_env = os.environ.copy()
-        isolated_env["XDG_CONFIG_HOME"] = str(config_dir)
+        isolated_env["HSUM_HOME"] = str(root / "hsum-home")
         init = run_process(
             [
                 str(hsum),

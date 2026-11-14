@@ -104,7 +104,15 @@ jobs:
 
       - name: Exercise the candidate with networking disabled
         shell: bash
-        run: bash scripts/no-network-smoke.sh "$PWD/target/release/hsum"
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["package"]["version"])')
+          if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            # Ordinary CI has no signed bundle. The protected release workflow
+            # tests the actual signed installer under the same network restriction.
+            bash scripts/no-network-smoke.sh "$PWD/target/release/hsum" --binary-only
+          else
+            bash scripts/no-network-smoke.sh "$PWD/target/release/hsum"
+          fi
 
       - name: Recover an index built by the published alpha.1 binary
         shell: bash

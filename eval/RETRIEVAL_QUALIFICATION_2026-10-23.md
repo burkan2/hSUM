@@ -1,6 +1,31 @@
-# Performance qualification checkpoints — 2026-10-23 through 2026-11-03
+# Performance qualification checkpoints — 2026-10-23 through 2026-11-05
 
-## Latest: candidate `5ca552c`, reviewed November 3
+## Latest work: candidate `b7086f9`, November 5
+
+The reviewed bounded lexical frontier removes SQLite score spooling while
+preserving native score bits, eligibility, canonical ties, cancellation and
+lazy body validation. Full local contributor checks, 35 optimized search tests
+and release smoke pass. All 900 Mac diagnostic result digests match; control
+drift prevents a reliable latency conclusion. See the
+[implementation and diagnostic review](results/lexical-profile-2026-11-04/REVIEW.md).
+
+Candidate `b7086f9c331a5b8f16cf71601a7bd04b090ad6f3` is committed and pushed.
+[Linux A/B/A diagnostic 41861893939](https://github.com/burkan2/hSUM/actions/runs/41861893939)
+passes with all 684 result digests, 570 observations and 57 summaries
+independently recomputed. Broad-query median is 124/97/124 ms, p95 135/99/128 ms;
+this supports a full run, not an SLO pass. The artifact ZIP digest and extracted
+bytes match GitHub's record. [Reviewed evidence](results/ranking-diagnostic-linux-41861893939-b7086f9/REVIEW.md).
+
+Full Linux [100k qualification](https://github.com/burkan2/hSUM/actions/runs/41919201638)
+and [million-passage stress](https://github.com/burkan2/hSUM/actions/runs/41919206856)
+are in progress. Clean Mac build and source/binary/model bindings pass; fresh
+Mac preparation has started with 12.34 GiB free. Linux standard CI passed;
+hosted Mac jobs were cancelled before execution for runner capacity and are
+being retried with the original receipts retained. These pending checks do not replace the
+completed failure below. Production signing authority, protected release
+environments and qualification of the actual signed artifacts remain open.
+
+## Latest completed qualification: `5ca552c`, reviewed November 3
 
 **Linux 100k still fails ordinary lexical latency; million-passage stress passes.**
 Candidate `5ca552ccac73a8e989c2a3a21347e5f6acc5cf8d` completed all 2,250 Linux

@@ -295,10 +295,10 @@ remain subject to the release gates in
 | Pinned model artifacts | available | Current checkout, unreleased: explicit HTTPS install or air-gapped import with exact artifact verification |
 | MCP stdio | available | One global Codex registration; every server process pins one exact trusted project scope |
 | JSONL snapshot sources | available | Current checkout, unreleased: add, list, attach, detach, ingest, and globally remove snapshots |
-| Codex MCP client | beta | `codex-cli 0.149.0-alpha.4.1` attempted 2026-08-22; live tool-event acceptance is blocked by the client's usage limit |
-| Claude Code MCP client | beta | Claude Code `2.1.212` attempted 2026-08-22; live tool-event acceptance requires an OAuth refresh |
+| Codex MCP client | beta | `codex-cli 0.149.0-alpha.4.1` passed the macOS citation round trip on 2026-10-21; Linux and final stable-candidate qualification remain open |
+| Claude Code MCP client | beta | Claude Code `2.1.296` passed the macOS citation round trip on 2026-10-21; Linux and final stable-candidate qualification remain open |
 | Claude Desktop MCP client | planned | Binding-pinned configuration exists; pinned live-client qualification remains open |
-| Generic MCP harness | available | MCP `2025-11-25` search/get citation round trip passed 2026-08-22 |
+| Generic MCP harness | available | MCP `2025-11-25` search/get citation round trip passed on macOS 2026-10-21; see `eval/VERIFICATION_2026_10_21.md` |
 | macOS arm64 | available | Supported prebuilt target; stable-candidate signing, notarization, and native trial evidence remain open |
 | Linux x86_64 | available | Supported prebuilt target; stable-candidate native trial evidence remains open |
 | Other platforms | unsupported | No stable-v0.1 support claim outside the two native targets |

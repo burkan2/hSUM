@@ -24,17 +24,24 @@ Continue in this order:
 
 Optional watch mode and additional integrations are not on the critical path.
 
-## Current release execution queue — 2026-11-01
+## Current release execution queue — 2026-11-05
 
-Follow `eval/STABLE_V0_1_RELEASE_PLAN_2026-10-31.md`. Candidate `41af5c7`
-passes fresh Mac 100k qualification and Linux million-passage stress. Same-
-candidate Linux 100k ordinary lexical p95 is 104 ms in all three runs, so
-cross-platform qualification remains open. All 4,500 observations and fresh
-setup metrics are reviewed; previous failures remain retained. Independent
-AI review approved connection/checkpoint/ranking repairs. Next: measure the
-reviewed joined-docsize optimization on Linux before selecting a new candidate
-for full native reruns. Stable distribution implementation continues; Apple
-and protected offline signing authority are still outstanding.
+Follow `eval/STABLE_V0_1_RELEASE_PLAN_2026-10-31.md`. Latest completed candidate
+`5ca552c` passes fresh Mac 100k and Linux report-only million-passage stress;
+Linux ordinary lexical p95 118/117/116 ms still fails <100 ms. All 4,500 raw
+observations and fresh setup metrics were independently reviewed. Previous
+failures remain retained.
+
+Candidate `b7086f9` adds bounded lexical frontier selection. Independent source
+review, full local contributor checks, 35 optimized search tests and release
+smoke pass. Mac diagnostic results match exactly, with control drift preventing
+a reliable speed claim. Linux diagnostic 41861893939 independently confirms identical results and
+broad-query median 124/97/124 ms. Full Linux 100k/stress runs 41919201638 and
+41919206856 and fresh Mac preparation now run on the same candidate; their
+results remain pending. Hosted Mac standard checks are retried after capacity
+cancellations before execution. The stable draft/publish workflow is implemented and
+reviewed, while owner Apple/offline signing authority, protected environments,
+final client/release review and signed-artifact qualification remain open.
 
 ## Historical release execution queue — 2026-10-24
 

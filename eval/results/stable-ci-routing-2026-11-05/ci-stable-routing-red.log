@@ -1,0 +1,15 @@
+F
+======================================================================
+FAIL: test_ordinary_ci_can_test_unsigned_stable_without_claiming_installation (__main__.SmokeRoutingTests.test_ordinary_ci_can_test_unsigned_stable_without_claiming_installation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/b.k./Desktop/hSUM/scripts/test_release_smoke_routing.py", line 142, in test_ordinary_ci_can_test_unsigned_stable_without_claiming_installation
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : stable installer smoke requires the signed release bundle
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.625s
+
+FAILED (failures=1)
