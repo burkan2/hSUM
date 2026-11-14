@@ -1,0 +1,2430 @@
+[
+  {
+    "run_id": 41861442860,
+    "jobs": {
+      "total_count": 4,
+      "jobs": [
+        {
+          "id": 126684006395,
+          "run_id": 41861442860,
+          "workflow_name": "CI",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442860",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSH-w",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684006395",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442860/job/126684006395",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:48Z",
+          "completed_at": "2026-11-04T15:48:36Z",
+          "name": "Ranking memory-safety boundary",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-04T15:47:49Z",
+              "completed_at": "2026-11-04T15:47:50Z"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-04T15:47:50Z",
+              "completed_at": "2026-11-04T15:47:52Z"
+            },
+            {
+              "name": "Run actions/setup-python@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-04T15:47:52Z",
+              "completed_at": "2026-11-04T15:47:52Z"
+            },
+            {
+              "name": "Install the pinned sanitizer toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-04T15:47:52Z",
+              "completed_at": "2026-11-04T15:48:01Z"
+            },
+            {
+              "name": "Fetch the locked graph and check enabled/native fallback paths",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-04T15:48:01Z",
+              "completed_at": "2026-11-04T15:48:33Z"
+            },
+            {
+              "name": "Retain sanitizer evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-04T15:48:33Z",
+              "completed_at": "2026-11-04T15:48:34Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-04T15:48:34Z",
+              "completed_at": "2026-11-04T15:48:34Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-11-04T15:48:34Z",
+              "completed_at": "2026-11-04T15:48:34Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-11-04T15:48:34Z",
+              "completed_at": "2026-11-04T15:48:34Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684006395",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000003162,
+          "runner_name": "GitHub Actions 1000003162",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 126684006594,
+          "run_id": 41861442860,
+          "workflow_name": "CI",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442860",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSIwg",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684006594",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442860/job/126684006594",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:48Z",
+          "completed_at": "2026-11-04T15:48:11Z",
+          "name": "Stable signature and installer contract",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-04T15:47:50Z",
+              "completed_at": "2026-11-04T15:47:50Z"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-04T15:47:50Z",
+              "completed_at": "2026-11-04T15:47:54Z"
+            },
+            {
+              "name": "Run actions/setup-python@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-04T15:47:54Z",
+              "completed_at": "2026-11-04T15:47:54Z"
+            },
+            {
+              "name": "Install the detached-signature verifier",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-04T15:47:54Z",
+              "completed_at": "2026-11-04T15:48:03Z"
+            },
+            {
+              "name": "Verify real signatures and refuse unsigned installation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-04T15:48:03Z",
+              "completed_at": "2026-11-04T15:48:08Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-04T15:48:08Z",
+              "completed_at": "2026-11-04T15:48:08Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-04T15:48:08Z",
+              "completed_at": "2026-11-04T15:48:09Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-04T15:48:09Z",
+              "completed_at": "2026-11-04T15:48:09Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684006594",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000003161,
+          "runner_name": "GitHub Actions 1000003161",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 126684006630,
+          "run_id": 41861442860,
+          "workflow_name": "CI",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442860",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSI5g",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684006630",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442860/job/126684006630",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:51Z",
+          "completed_at": "2026-11-04T15:59:53Z",
+          "name": "Linux x86_64",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-04T15:47:52Z",
+              "completed_at": "2026-11-04T15:47:53Z"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-04T15:47:53Z",
+              "completed_at": "2026-11-04T15:47:56Z"
+            },
+            {
+              "name": "Confirm the supported runner architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-04T15:47:56Z",
+              "completed_at": "2026-11-04T15:47:56Z"
+            },
+            {
+              "name": "Install the evaluation Python runtime",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-04T15:47:56Z",
+              "completed_at": "2026-11-04T15:47:56Z"
+            },
+            {
+              "name": "Install the pinned Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-04T15:47:56Z",
+              "completed_at": "2026-11-04T15:48:03Z"
+            },
+            {
+              "name": "Validate the frozen client and README contracts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-04T15:48:03Z",
+              "completed_at": "2026-11-04T15:48:05Z"
+            },
+            {
+              "name": "Run the contributor gate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-04T15:48:05Z",
+              "completed_at": "2026-11-04T15:52:49Z"
+            },
+            {
+              "name": "Prefetch the locked Cargo graph for offline license evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-04T15:52:49Z",
+              "completed_at": "2026-11-04T15:52:50Z"
+            },
+            {
+              "name": "Validate the locked Cargo license inventory",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-04T15:52:50Z",
+              "completed_at": "2026-11-04T15:52:50Z"
+            },
+            {
+              "name": "Build and install the locked crates.io source package",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-04T15:52:50Z",
+              "completed_at": "2026-11-04T15:55:52Z"
+            },
+            {
+              "name": "Build the candidate binary",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-04T15:55:52Z",
+              "completed_at": "2026-11-04T15:57:07Z"
+            },
+            {
+              "name": "Reproduce the release binary from an isolated target directory",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-11-04T15:57:07Z",
+              "completed_at": "2026-11-04T15:59:45Z"
+            },
+            {
+              "name": "Exercise the candidate as a first-time user",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-11-04T15:59:45Z",
+              "completed_at": "2026-11-04T15:59:45Z"
+            },
+            {
+              "name": "Exercise the candidate with networking disabled",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-11-04T15:59:45Z",
+              "completed_at": "2026-11-04T15:59:50Z"
+            },
+            {
+              "name": "Recover an index built by the published alpha.1 binary",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-11-04T15:59:50Z",
+              "completed_at": "2026-11-04T15:59:51Z"
+            },
+            {
+              "name": "Post Install the evaluation Python runtime",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 29,
+              "started_at": "2026-11-04T15:59:51Z",
+              "completed_at": "2026-11-04T15:59:51Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 30,
+              "started_at": "2026-11-04T15:59:51Z",
+              "completed_at": "2026-11-04T15:59:51Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 31,
+              "started_at": "2026-11-04T15:59:51Z",
+              "completed_at": "2026-11-04T15:59:51Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684006630",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000003160,
+          "runner_name": "GitHub Actions 1000003160",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 126684006873,
+          "run_id": 41861442860,
+          "workflow_name": "CI",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442860",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSJ2Q",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684006873",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442860/job/126684006873",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:46Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "name": "macOS arm64",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684006873",
+          "labels": [
+            "macos-15"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        }
+      ]
+    },
+    "cancelled": [
+      {
+        "job": {
+          "id": 126684006873,
+          "run_id": 41861442860,
+          "workflow_name": "CI",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442860",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSJ2Q",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684006873",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442860/job/126684006873",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:46Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "name": "macOS arm64",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684006873",
+          "labels": [
+            "macos-15"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        },
+        "check": {
+          "id": 126684006873,
+          "name": "macOS arm64",
+          "node_id": "CR_kwDOThfvj88AAAAdfvSJ2Q",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "external_id": "18e66847-ea06-5563-8007-1f5e7c37418e",
+          "url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684006873",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442860/job/126684006873",
+          "details_url": "https://github.com/burkan2/hSUM/actions/runs/41861442860/job/126684006873",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-11-04T15:47:46Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "output": {
+            "title": null,
+            "summary": null,
+            "text": null,
+            "annotations_count": 4,
+            "annotations_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684006873/annotations"
+          },
+          "check_suite": {
+            "id": 113434042789
+          },
+          "app": {
+            "id": 15368,
+            "client_id": "Iv1.05c79e9ad1f6bdfa",
+            "slug": "github-actions",
+            "node_id": "MDM6QXBwMTUzNjg=",
+            "owner": {
+              "login": "github",
+              "id": 9919,
+              "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+              "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/github",
+              "html_url": "https://github.com/github",
+              "followers_url": "https://api.github.com/users/github/followers",
+              "following_url": "https://api.github.com/users/github/following{/other_user}",
+              "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/github/subscriptions",
+              "organizations_url": "https://api.github.com/users/github/orgs",
+              "repos_url": "https://api.github.com/users/github/repos",
+              "events_url": "https://api.github.com/users/github/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/github/received_events",
+              "type": "Organization",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "name": "GitHub Actions",
+            "description": "Automate your workflow from idea to production",
+            "external_url": "https://help.github.com/en/actions",
+            "html_url": "https://github.com/apps/github-actions",
+            "created_at": "2018-07-30T09:30:17Z",
+            "updated_at": "2026-06-18T16:17:48Z",
+            "permissions": {
+              "actions": "write",
+              "administration": "read",
+              "artifact_metadata": "write",
+              "attestations": "write",
+              "checks": "write",
+              "code_quality": "write",
+              "contents": "write",
+              "copilot_requests": "write",
+              "deployments": "write",
+              "discussions": "write",
+              "drives": "write",
+              "issues": "write",
+              "merge_queues": "write",
+              "metadata": "read",
+              "models": "read",
+              "packages": "write",
+              "pages": "write",
+              "pull_requests": "write",
+              "repository_hooks": "write",
+              "repository_projects": "write",
+              "security_events": "write",
+              "statuses": "write",
+              "vulnerability_alerts": "read"
+            },
+            "events": [
+              "branch_protection_rule",
+              "check_run",
+              "check_suite",
+              "create",
+              "delete",
+              "deployment",
+              "deployment_status",
+              "discussion",
+              "discussion_comment",
+              "fork",
+              "gollum",
+              "issues",
+              "issue_comment",
+              "label",
+              "merge_group",
+              "milestone",
+              "page_build",
+              "public",
+              "pull_request",
+              "pull_request_review",
+              "pull_request_review_comment",
+              "push",
+              "registry_package",
+              "release",
+              "repository",
+              "repository_dispatch",
+              "status",
+              "watch",
+              "workflow_dispatch",
+              "workflow_run"
+            ]
+          },
+          "pull_requests": [
+            {
+              "url": "https://api.github.com/repos/burkan2/hSUM/pulls/9",
+              "id": 4184959730,
+              "number": 9,
+              "head": {
+                "ref": "codex/canonical-alpha2-beta1-groundwork",
+                "sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+                "repo": {
+                  "id": 1310191503,
+                  "url": "https://api.github.com/repos/burkan2/hSUM",
+                  "name": "hSUM"
+                }
+              },
+              "base": {
+                "ref": "main",
+                "sha": "5599dec6a5bd50fed9c18d208741d1d25c22fd36",
+                "repo": {
+                  "id": 1310191503,
+                  "url": "https://api.github.com/repos/burkan2/hSUM",
+                  "name": "hSUM"
+                }
+              }
+            }
+          ]
+        },
+        "annotations": [
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run_id": 41861442764,
+    "jobs": {
+      "total_count": 3,
+      "jobs": [
+        {
+          "id": 126684004540,
+          "run_id": 41861442764,
+          "workflow_name": "Vector portability",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442764",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSAvA",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684004540",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442764/job/126684004540",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:48Z",
+          "completed_at": "2026-11-04T15:50:47Z",
+          "name": "Linux x86_64",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-04T15:47:49Z",
+              "completed_at": "2026-11-04T15:47:49Z"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-04T15:47:50Z",
+              "completed_at": "2026-11-04T15:47:52Z"
+            },
+            {
+              "name": "Prepare runner-local evidence paths",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-04T15:47:52Z",
+              "completed_at": "2026-11-04T15:47:52Z"
+            },
+            {
+              "name": "Confirm the native runner architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-04T15:47:52Z",
+              "completed_at": "2026-11-04T15:47:52Z"
+            },
+            {
+              "name": "Install the pinned Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-04T15:47:52Z",
+              "completed_at": "2026-11-04T15:47:59Z"
+            },
+            {
+              "name": "Build the composite sqlite-vec and FastEmbed ONNX probe",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-04T15:47:59Z",
+              "completed_at": "2026-11-04T15:50:38Z"
+            },
+            {
+              "name": "Record executable format and dynamic dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-04T15:50:38Z",
+              "completed_at": "2026-11-04T15:50:38Z"
+            },
+            {
+              "name": "Run the fixed protocol without network access",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-04T15:50:38Z",
+              "completed_at": "2026-11-04T15:50:43Z"
+            },
+            {
+              "name": "Upload native vector portability evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-04T15:50:43Z",
+              "completed_at": "2026-11-04T15:50:45Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18,
+              "started_at": "2026-11-04T15:50:45Z",
+              "completed_at": "2026-11-04T15:50:45Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19,
+              "started_at": "2026-11-04T15:50:45Z",
+              "completed_at": "2026-11-04T15:50:45Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684004540",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000003154,
+          "runner_name": "GitHub Actions 1000003154",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 126684005213,
+          "run_id": 41861442764,
+          "workflow_name": "Vector portability",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442764",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSDXQ",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684005213",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442764/job/126684005213",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:46Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "name": "macOS arm64",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684005213",
+          "labels": [
+            "macos-15"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        },
+        {
+          "id": 126692042742,
+          "run_id": 41861442764,
+          "workflow_name": "Vector portability",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442764",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdf28n9g",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126692042742",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442764/job/126692042742",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-11-04T16:02:47Z",
+          "started_at": "2026-11-04T16:02:47Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "name": "Native storage-revision disposition",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126692042742",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null
+        }
+      ]
+    },
+    "cancelled": [
+      {
+        "job": {
+          "id": 126684005213,
+          "run_id": 41861442764,
+          "workflow_name": "Vector portability",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442764",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSDXQ",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684005213",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442764/job/126684005213",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:46Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "name": "macOS arm64",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684005213",
+          "labels": [
+            "macos-15"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        },
+        "check": {
+          "id": 126684005213,
+          "name": "macOS arm64",
+          "node_id": "CR_kwDOThfvj88AAAAdfvSDXQ",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "external_id": "ab7bad64-01ef-586f-960a-be4e46119745",
+          "url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684005213",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442764/job/126684005213",
+          "details_url": "https://github.com/burkan2/hSUM/actions/runs/41861442764/job/126684005213",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-11-04T15:47:46Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "output": {
+            "title": null,
+            "summary": null,
+            "text": null,
+            "annotations_count": 4,
+            "annotations_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684005213/annotations"
+          },
+          "check_suite": {
+            "id": 113434042484
+          },
+          "app": {
+            "id": 15368,
+            "client_id": "Iv1.05c79e9ad1f6bdfa",
+            "slug": "github-actions",
+            "node_id": "MDM6QXBwMTUzNjg=",
+            "owner": {
+              "login": "github",
+              "id": 9919,
+              "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+              "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/github",
+              "html_url": "https://github.com/github",
+              "followers_url": "https://api.github.com/users/github/followers",
+              "following_url": "https://api.github.com/users/github/following{/other_user}",
+              "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/github/subscriptions",
+              "organizations_url": "https://api.github.com/users/github/orgs",
+              "repos_url": "https://api.github.com/users/github/repos",
+              "events_url": "https://api.github.com/users/github/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/github/received_events",
+              "type": "Organization",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "name": "GitHub Actions",
+            "description": "Automate your workflow from idea to production",
+            "external_url": "https://help.github.com/en/actions",
+            "html_url": "https://github.com/apps/github-actions",
+            "created_at": "2018-07-30T09:30:17Z",
+            "updated_at": "2026-06-18T16:17:48Z",
+            "permissions": {
+              "actions": "write",
+              "administration": "read",
+              "artifact_metadata": "write",
+              "attestations": "write",
+              "checks": "write",
+              "code_quality": "write",
+              "contents": "write",
+              "copilot_requests": "write",
+              "deployments": "write",
+              "discussions": "write",
+              "drives": "write",
+              "issues": "write",
+              "merge_queues": "write",
+              "metadata": "read",
+              "models": "read",
+              "packages": "write",
+              "pages": "write",
+              "pull_requests": "write",
+              "repository_hooks": "write",
+              "repository_projects": "write",
+              "security_events": "write",
+              "statuses": "write",
+              "vulnerability_alerts": "read"
+            },
+            "events": [
+              "branch_protection_rule",
+              "check_run",
+              "check_suite",
+              "create",
+              "delete",
+              "deployment",
+              "deployment_status",
+              "discussion",
+              "discussion_comment",
+              "fork",
+              "gollum",
+              "issues",
+              "issue_comment",
+              "label",
+              "merge_group",
+              "milestone",
+              "page_build",
+              "public",
+              "pull_request",
+              "pull_request_review",
+              "pull_request_review_comment",
+              "push",
+              "registry_package",
+              "release",
+              "repository",
+              "repository_dispatch",
+              "status",
+              "watch",
+              "workflow_dispatch",
+              "workflow_run"
+            ]
+          },
+          "pull_requests": [
+            {
+              "url": "https://api.github.com/repos/burkan2/hSUM/pulls/9",
+              "id": 4184959730,
+              "number": 9,
+              "head": {
+                "ref": "codex/canonical-alpha2-beta1-groundwork",
+                "sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+                "repo": {
+                  "id": 1310191503,
+                  "url": "https://api.github.com/repos/burkan2/hSUM",
+                  "name": "hSUM"
+                }
+              },
+              "base": {
+                "ref": "main",
+                "sha": "5599dec6a5bd50fed9c18d208741d1d25c22fd36",
+                "repo": {
+                  "id": 1310191503,
+                  "url": "https://api.github.com/repos/burkan2/hSUM",
+                  "name": "hSUM"
+                }
+              }
+            }
+          ]
+        },
+        "annotations": [
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run_id": 41861442768,
+    "jobs": {
+      "total_count": 4,
+      "jobs": [
+        {
+          "id": 126684003812,
+          "run_id": 41861442768,
+          "workflow_name": "Retrieval determinism",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442768",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvR95A",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684003812",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442768/job/126684003812",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:48Z",
+          "completed_at": "2026-11-04T15:51:35Z",
+          "name": "Freeze one portable lexical index",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-04T15:47:49Z",
+              "completed_at": "2026-11-04T15:47:50Z"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-04T15:47:50Z",
+              "completed_at": "2026-11-04T15:47:52Z"
+            },
+            {
+              "name": "Install the qualification Python runtime",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-04T15:47:52Z",
+              "completed_at": "2026-11-04T15:47:52Z"
+            },
+            {
+              "name": "Install the pinned Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-04T15:47:52Z",
+              "completed_at": "2026-11-04T15:48:00Z"
+            },
+            {
+              "name": "Build the candidate binary",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-04T15:48:00Z",
+              "completed_at": "2026-11-04T15:51:30Z"
+            },
+            {
+              "name": "Create the fixed cross-target repository path",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-04T15:51:30Z",
+              "completed_at": "2026-11-04T15:51:30Z"
+            },
+            {
+              "name": "Freeze one closed lexical index",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-04T15:51:30Z",
+              "completed_at": "2026-11-04T15:51:30Z"
+            },
+            {
+              "name": "Upload the exact portable fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-04T15:51:30Z",
+              "completed_at": "2026-11-04T15:51:32Z"
+            },
+            {
+              "name": "Post Install the qualification Python runtime",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-11-04T15:51:32Z",
+              "completed_at": "2026-11-04T15:51:32Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16,
+              "started_at": "2026-11-04T15:51:32Z",
+              "completed_at": "2026-11-04T15:51:32Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17,
+              "started_at": "2026-11-04T15:51:32Z",
+              "completed_at": "2026-11-04T15:51:32Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684003812",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000003153,
+          "runner_name": "GitHub Actions 1000003153",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 126686278309,
+          "run_id": 41861442768,
+          "workflow_name": "Retrieval determinism",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442768",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfxcypQ",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126686278309",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442768/job/126686278309",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "created_at": "2026-11-04T15:51:35Z",
+          "started_at": "2026-11-04T15:51:35Z",
+          "completed_at": "2026-11-04T16:06:36Z",
+          "name": "macOS arm64",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126686278309",
+          "labels": [
+            "macos-15"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        },
+        {
+          "id": 126686278367,
+          "run_id": 41861442768,
+          "workflow_name": "Retrieval determinism",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442768",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfxcy3w",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126686278367",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442768/job/126686278367",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-04T15:51:35Z",
+          "started_at": "2026-11-04T15:51:37Z",
+          "completed_at": "2026-11-04T15:55:31Z",
+          "name": "Linux x86_64",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-04T15:51:38Z",
+              "completed_at": "2026-11-04T15:51:39Z"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-04T15:51:39Z",
+              "completed_at": "2026-11-04T15:51:41Z"
+            },
+            {
+              "name": "Install the qualification Python runtime",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-04T15:51:41Z",
+              "completed_at": "2026-11-04T15:51:41Z"
+            },
+            {
+              "name": "Confirm the native runner architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-04T15:51:41Z",
+              "completed_at": "2026-11-04T15:51:41Z"
+            },
+            {
+              "name": "Install the pinned Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-04T15:51:41Z",
+              "completed_at": "2026-11-04T15:51:49Z"
+            },
+            {
+              "name": "Build the candidate binary",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-04T15:51:49Z",
+              "completed_at": "2026-11-04T15:55:25Z"
+            },
+            {
+              "name": "Download the exact portable fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-04T15:55:25Z",
+              "completed_at": "2026-11-04T15:55:25Z"
+            },
+            {
+              "name": "Restore the index and frozen repository path",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-04T15:55:25Z",
+              "completed_at": "2026-11-04T15:55:26Z"
+            },
+            {
+              "name": "Run five fresh CLI and MCP processes offline",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-04T15:55:26Z",
+              "completed_at": "2026-11-04T15:55:27Z"
+            },
+            {
+              "name": "Upload native process evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-04T15:55:27Z",
+              "completed_at": "2026-11-04T15:55:29Z"
+            },
+            {
+              "name": "Post Install the qualification Python runtime",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19,
+              "started_at": "2026-11-04T15:55:29Z",
+              "completed_at": "2026-11-04T15:55:29Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20,
+              "started_at": "2026-11-04T15:55:29Z",
+              "completed_at": "2026-11-04T15:55:29Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21,
+              "started_at": "2026-11-04T15:55:29Z",
+              "completed_at": "2026-11-04T15:55:29Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126686278367",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000003168,
+          "runner_name": "GitHub Actions 1000003168",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 126693950603,
+          "run_id": 41861442768,
+          "workflow_name": "Retrieval determinism",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442768",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdf4xEiw",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126693950603",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442768/job/126693950603",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-11-04T16:06:37Z",
+          "started_at": "2026-11-04T16:06:37Z",
+          "completed_at": "2026-11-04T16:06:36Z",
+          "name": "Cross-target lexical ordering",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126693950603",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null
+        }
+      ]
+    },
+    "cancelled": [
+      {
+        "job": {
+          "id": 126686278309,
+          "run_id": 41861442768,
+          "workflow_name": "Retrieval determinism",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442768",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfxcypQ",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126686278309",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442768/job/126686278309",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "created_at": "2026-11-04T15:51:35Z",
+          "started_at": "2026-11-04T15:51:35Z",
+          "completed_at": "2026-11-04T16:06:36Z",
+          "name": "macOS arm64",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126686278309",
+          "labels": [
+            "macos-15"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        },
+        "check": {
+          "id": 126686278309,
+          "name": "macOS arm64",
+          "node_id": "CR_kwDOThfvj88AAAAdfxcypQ",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "external_id": "2190a118-8752-587f-98a7-e4d4b861a7c9",
+          "url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126686278309",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442768/job/126686278309",
+          "details_url": "https://github.com/burkan2/hSUM/actions/runs/41861442768/job/126686278309",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-11-04T15:51:35Z",
+          "completed_at": "2026-11-04T16:06:36Z",
+          "output": {
+            "title": null,
+            "summary": null,
+            "text": null,
+            "annotations_count": 4,
+            "annotations_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126686278309/annotations"
+          },
+          "check_suite": {
+            "id": 113434042511
+          },
+          "app": {
+            "id": 15368,
+            "client_id": "Iv1.05c79e9ad1f6bdfa",
+            "slug": "github-actions",
+            "node_id": "MDM6QXBwMTUzNjg=",
+            "owner": {
+              "login": "github",
+              "id": 9919,
+              "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+              "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/github",
+              "html_url": "https://github.com/github",
+              "followers_url": "https://api.github.com/users/github/followers",
+              "following_url": "https://api.github.com/users/github/following{/other_user}",
+              "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/github/subscriptions",
+              "organizations_url": "https://api.github.com/users/github/orgs",
+              "repos_url": "https://api.github.com/users/github/repos",
+              "events_url": "https://api.github.com/users/github/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/github/received_events",
+              "type": "Organization",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "name": "GitHub Actions",
+            "description": "Automate your workflow from idea to production",
+            "external_url": "https://help.github.com/en/actions",
+            "html_url": "https://github.com/apps/github-actions",
+            "created_at": "2018-07-30T09:30:17Z",
+            "updated_at": "2026-06-18T16:17:48Z",
+            "permissions": {
+              "actions": "write",
+              "administration": "read",
+              "artifact_metadata": "write",
+              "attestations": "write",
+              "checks": "write",
+              "code_quality": "write",
+              "contents": "write",
+              "copilot_requests": "write",
+              "deployments": "write",
+              "discussions": "write",
+              "drives": "write",
+              "issues": "write",
+              "merge_queues": "write",
+              "metadata": "read",
+              "models": "read",
+              "packages": "write",
+              "pages": "write",
+              "pull_requests": "write",
+              "repository_hooks": "write",
+              "repository_projects": "write",
+              "security_events": "write",
+              "statuses": "write",
+              "vulnerability_alerts": "read"
+            },
+            "events": [
+              "branch_protection_rule",
+              "check_run",
+              "check_suite",
+              "create",
+              "delete",
+              "deployment",
+              "deployment_status",
+              "discussion",
+              "discussion_comment",
+              "fork",
+              "gollum",
+              "issues",
+              "issue_comment",
+              "label",
+              "merge_group",
+              "milestone",
+              "page_build",
+              "public",
+              "pull_request",
+              "pull_request_review",
+              "pull_request_review_comment",
+              "push",
+              "registry_package",
+              "release",
+              "repository",
+              "repository_dispatch",
+              "status",
+              "watch",
+              "workflow_dispatch",
+              "workflow_run"
+            ]
+          },
+          "pull_requests": [
+            {
+              "url": "https://api.github.com/repos/burkan2/hSUM/pulls/9",
+              "id": 4184959730,
+              "number": 9,
+              "head": {
+                "ref": "codex/canonical-alpha2-beta1-groundwork",
+                "sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+                "repo": {
+                  "id": 1310191503,
+                  "url": "https://api.github.com/repos/burkan2/hSUM",
+                  "name": "hSUM"
+                }
+              },
+              "base": {
+                "ref": "main",
+                "sha": "5599dec6a5bd50fed9c18d208741d1d25c22fd36",
+                "repo": {
+                  "id": 1310191503,
+                  "url": "https://api.github.com/repos/burkan2/hSUM",
+                  "name": "hSUM"
+                }
+              }
+            }
+          ]
+        },
+        "annotations": [
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run_id": 41861442883,
+    "jobs": {
+      "total_count": 3,
+      "jobs": [
+        {
+          "id": 126684004905,
+          "run_id": 41861442883,
+          "workflow_name": "Model portability",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442883",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSCKQ",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684004905",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442883/job/126684004905",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:46Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "name": "macOS arm64",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684004905",
+          "labels": [
+            "macos-15"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        },
+        {
+          "id": 126684005844,
+          "run_id": 41861442883,
+          "workflow_name": "Model portability",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442883",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSF1A",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684005844",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442883/job/126684005844",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:48Z",
+          "completed_at": "2026-11-04T15:52:36Z",
+          "name": "Linux x86_64",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-04T15:47:49Z",
+              "completed_at": "2026-11-04T15:47:50Z"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-04T15:47:50Z",
+              "completed_at": "2026-11-04T15:47:53Z"
+            },
+            {
+              "name": "Prepare runner-local evidence paths",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-04T15:47:53Z",
+              "completed_at": "2026-11-04T15:47:53Z"
+            },
+            {
+              "name": "Confirm the native runner architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-04T15:47:53Z",
+              "completed_at": "2026-11-04T15:47:53Z"
+            },
+            {
+              "name": "Install the pinned Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-04T15:47:53Z",
+              "completed_at": "2026-11-04T15:48:01Z"
+            },
+            {
+              "name": "Build the network-capable model installer",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-04T15:48:01Z",
+              "completed_at": "2026-11-04T15:51:37Z"
+            },
+            {
+              "name": "Install and verify the exact pinned model artifact",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-04T15:51:37Z",
+              "completed_at": "2026-11-04T15:51:39Z"
+            },
+            {
+              "name": "Build the opt-in FastEmbed CPU probe",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-04T15:51:39Z",
+              "completed_at": "2026-11-04T15:52:26Z"
+            },
+            {
+              "name": "Record executable format and dynamic dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-04T15:52:26Z",
+              "completed_at": "2026-11-04T15:52:26Z"
+            },
+            {
+              "name": "Run the fixed protocol without model-network access",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-04T15:52:26Z",
+              "completed_at": "2026-11-04T15:52:29Z"
+            },
+            {
+              "name": "Exercise the native semantic product path without model-network access",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-04T15:52:29Z",
+              "completed_at": "2026-11-04T15:52:33Z"
+            },
+            {
+              "name": "Upload machine-readable portability evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-11-04T15:52:33Z",
+              "completed_at": "2026-11-04T15:52:34Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 24,
+              "started_at": "2026-11-04T15:52:34Z",
+              "completed_at": "2026-11-04T15:52:34Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25,
+              "started_at": "2026-11-04T15:52:34Z",
+              "completed_at": "2026-11-04T15:52:34Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684005844",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000003159,
+          "runner_name": "GitHub Actions 1000003159",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 126692041244,
+          "run_id": 41861442883,
+          "workflow_name": "Model portability",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442883",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdf28iHA",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126692041244",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442883/job/126692041244",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-11-04T16:02:47Z",
+          "started_at": "2026-11-04T16:02:47Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "name": "Cross-architecture numerical compatibility",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126692041244",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null
+        }
+      ]
+    },
+    "cancelled": [
+      {
+        "job": {
+          "id": 126684004905,
+          "run_id": 41861442883,
+          "workflow_name": "Model portability",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861442883",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSCKQ",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684004905",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442883/job/126684004905",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:46Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "name": "macOS arm64",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684004905",
+          "labels": [
+            "macos-15"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        },
+        "check": {
+          "id": 126684004905,
+          "name": "macOS arm64",
+          "node_id": "CR_kwDOThfvj88AAAAdfvSCKQ",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "external_id": "83f4e8ab-0970-5858-a60d-eee56092e532",
+          "url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684004905",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861442883/job/126684004905",
+          "details_url": "https://github.com/burkan2/hSUM/actions/runs/41861442883/job/126684004905",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-11-04T15:47:46Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "output": {
+            "title": null,
+            "summary": null,
+            "text": null,
+            "annotations_count": 4,
+            "annotations_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684004905/annotations"
+          },
+          "check_suite": {
+            "id": 113434042852
+          },
+          "app": {
+            "id": 15368,
+            "client_id": "Iv1.05c79e9ad1f6bdfa",
+            "slug": "github-actions",
+            "node_id": "MDM6QXBwMTUzNjg=",
+            "owner": {
+              "login": "github",
+              "id": 9919,
+              "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+              "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/github",
+              "html_url": "https://github.com/github",
+              "followers_url": "https://api.github.com/users/github/followers",
+              "following_url": "https://api.github.com/users/github/following{/other_user}",
+              "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/github/subscriptions",
+              "organizations_url": "https://api.github.com/users/github/orgs",
+              "repos_url": "https://api.github.com/users/github/repos",
+              "events_url": "https://api.github.com/users/github/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/github/received_events",
+              "type": "Organization",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "name": "GitHub Actions",
+            "description": "Automate your workflow from idea to production",
+            "external_url": "https://help.github.com/en/actions",
+            "html_url": "https://github.com/apps/github-actions",
+            "created_at": "2018-07-30T09:30:17Z",
+            "updated_at": "2026-06-18T16:17:48Z",
+            "permissions": {
+              "actions": "write",
+              "administration": "read",
+              "artifact_metadata": "write",
+              "attestations": "write",
+              "checks": "write",
+              "code_quality": "write",
+              "contents": "write",
+              "copilot_requests": "write",
+              "deployments": "write",
+              "discussions": "write",
+              "drives": "write",
+              "issues": "write",
+              "merge_queues": "write",
+              "metadata": "read",
+              "models": "read",
+              "packages": "write",
+              "pages": "write",
+              "pull_requests": "write",
+              "repository_hooks": "write",
+              "repository_projects": "write",
+              "security_events": "write",
+              "statuses": "write",
+              "vulnerability_alerts": "read"
+            },
+            "events": [
+              "branch_protection_rule",
+              "check_run",
+              "check_suite",
+              "create",
+              "delete",
+              "deployment",
+              "deployment_status",
+              "discussion",
+              "discussion_comment",
+              "fork",
+              "gollum",
+              "issues",
+              "issue_comment",
+              "label",
+              "merge_group",
+              "milestone",
+              "page_build",
+              "public",
+              "pull_request",
+              "pull_request_review",
+              "pull_request_review_comment",
+              "push",
+              "registry_package",
+              "release",
+              "repository",
+              "repository_dispatch",
+              "status",
+              "watch",
+              "workflow_dispatch",
+              "workflow_run"
+            ]
+          },
+          "pull_requests": [
+            {
+              "url": "https://api.github.com/repos/burkan2/hSUM/pulls/9",
+              "id": 4184959730,
+              "number": 9,
+              "head": {
+                "ref": "codex/canonical-alpha2-beta1-groundwork",
+                "sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+                "repo": {
+                  "id": 1310191503,
+                  "url": "https://api.github.com/repos/burkan2/hSUM",
+                  "name": "hSUM"
+                }
+              },
+              "base": {
+                "ref": "main",
+                "sha": "5599dec6a5bd50fed9c18d208741d1d25c22fd36",
+                "repo": {
+                  "id": 1310191503,
+                  "url": "https://api.github.com/repos/burkan2/hSUM",
+                  "name": "hSUM"
+                }
+              }
+            }
+          ]
+        },
+        "annotations": [
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run_id": 41861443137,
+    "jobs": {
+      "total_count": 6,
+      "jobs": [
+        {
+          "id": 126684006305,
+          "run_id": 41861443137,
+          "workflow_name": "Clean-machine candidate trials",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861443137",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSHoQ",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684006305",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861443137/job/126684006305",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:48Z",
+          "completed_at": "2026-11-04T15:50:31Z",
+          "name": "Build x86_64-unknown-linux-gnu candidate",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-04T15:47:49Z",
+              "completed_at": "2026-11-04T15:47:50Z"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-04T15:47:50Z",
+              "completed_at": "2026-11-04T15:47:52Z"
+            },
+            {
+              "name": "Confirm the native builder architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-04T15:47:52Z",
+              "completed_at": "2026-11-04T15:47:52Z"
+            },
+            {
+              "name": "Install the pinned Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-04T15:47:52Z",
+              "completed_at": "2026-11-04T15:47:58Z"
+            },
+            {
+              "name": "Build the locked release candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-04T15:47:58Z",
+              "completed_at": "2026-11-04T15:50:26Z"
+            },
+            {
+              "name": "Freeze the candidate and checksum",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-04T15:50:26Z",
+              "completed_at": "2026-11-04T15:50:26Z"
+            },
+            {
+              "name": "Upload the frozen candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-04T15:50:26Z",
+              "completed_at": "2026-11-04T15:50:28Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-11-04T15:50:28Z",
+              "completed_at": "2026-11-04T15:50:29Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-11-04T15:50:29Z",
+              "completed_at": "2026-11-04T15:50:29Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684006305",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000003163,
+          "runner_name": "GitHub Actions 1000003163",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 126684006846,
+          "run_id": 41861443137,
+          "workflow_name": "Clean-machine candidate trials",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861443137",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSJvg",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684006846",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861443137/job/126684006846",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:46Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "name": "Build aarch64-apple-darwin candidate",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684006846",
+          "labels": [
+            "macos-15"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        },
+        {
+          "id": 126684009595,
+          "run_id": 41861443137,
+          "workflow_name": "Clean-machine candidate trials",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861443137",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSUew",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684009595",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861443137/job/126684009595",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:46Z",
+          "completed_at": "2026-11-04T15:47:46Z",
+          "name": "${{ matrix.target }} fallback install",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684009595",
+          "labels": [],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null
+        },
+        {
+          "id": 126684010226,
+          "run_id": 41861443137,
+          "workflow_name": "Clean-machine candidate trials",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861443137",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSW8g",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684010226",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861443137/job/126684010226",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:46Z",
+          "completed_at": "2026-11-04T15:47:46Z",
+          "name": "Verify both fallback installs",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684010226",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null
+        },
+        {
+          "id": 126692043434,
+          "run_id": 41861443137,
+          "workflow_name": "Clean-machine candidate trials",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861443137",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdf28qqg",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126692043434",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861443137/job/126692043434",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-11-04T16:02:47Z",
+          "started_at": "2026-11-04T16:02:47Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "name": "Trial ${{ matrix.target }} candidate on a fresh runner",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126692043434",
+          "labels": [],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null
+        },
+        {
+          "id": 126692045159,
+          "run_id": 41861443137,
+          "workflow_name": "Clean-machine candidate trials",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861443137",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdf28xZw",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126692045159",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861443137/job/126692045159",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-11-04T16:02:48Z",
+          "started_at": "2026-11-04T16:02:48Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "name": "Compare both clean-machine targets",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126692045159",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null
+        }
+      ]
+    },
+    "cancelled": [
+      {
+        "job": {
+          "id": 126684006846,
+          "run_id": 41861443137,
+          "workflow_name": "Clean-machine candidate trials",
+          "head_branch": "codex/canonical-alpha2-beta1-groundwork",
+          "run_url": "https://api.github.com/repos/burkan2/hSUM/actions/runs/41861443137",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOThfvj88AAAAdfvSJvg",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "url": "https://api.github.com/repos/burkan2/hSUM/actions/jobs/126684006846",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861443137/job/126684006846",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "created_at": "2026-11-04T15:47:46Z",
+          "started_at": "2026-11-04T15:47:46Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "name": "Build aarch64-apple-darwin candidate",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684006846",
+          "labels": [
+            "macos-15"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        },
+        "check": {
+          "id": 126684006846,
+          "name": "Build aarch64-apple-darwin candidate",
+          "node_id": "CR_kwDOThfvj88AAAAdfvSJvg",
+          "head_sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+          "external_id": "fabdbf05-db95-56da-872b-50aff750c43c",
+          "url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684006846",
+          "html_url": "https://github.com/burkan2/hSUM/actions/runs/41861443137/job/126684006846",
+          "details_url": "https://github.com/burkan2/hSUM/actions/runs/41861443137/job/126684006846",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-11-04T15:47:46Z",
+          "completed_at": "2026-11-04T16:02:47Z",
+          "output": {
+            "title": null,
+            "summary": null,
+            "text": null,
+            "annotations_count": 4,
+            "annotations_url": "https://api.github.com/repos/burkan2/hSUM/check-runs/126684006846/annotations"
+          },
+          "check_suite": {
+            "id": 113434043512
+          },
+          "app": {
+            "id": 15368,
+            "client_id": "Iv1.05c79e9ad1f6bdfa",
+            "slug": "github-actions",
+            "node_id": "MDM6QXBwMTUzNjg=",
+            "owner": {
+              "login": "github",
+              "id": 9919,
+              "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+              "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/github",
+              "html_url": "https://github.com/github",
+              "followers_url": "https://api.github.com/users/github/followers",
+              "following_url": "https://api.github.com/users/github/following{/other_user}",
+              "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/github/subscriptions",
+              "organizations_url": "https://api.github.com/users/github/orgs",
+              "repos_url": "https://api.github.com/users/github/repos",
+              "events_url": "https://api.github.com/users/github/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/github/received_events",
+              "type": "Organization",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "name": "GitHub Actions",
+            "description": "Automate your workflow from idea to production",
+            "external_url": "https://help.github.com/en/actions",
+            "html_url": "https://github.com/apps/github-actions",
+            "created_at": "2018-07-30T09:30:17Z",
+            "updated_at": "2026-06-18T16:17:48Z",
+            "permissions": {
+              "actions": "write",
+              "administration": "read",
+              "artifact_metadata": "write",
+              "attestations": "write",
+              "checks": "write",
+              "code_quality": "write",
+              "contents": "write",
+              "copilot_requests": "write",
+              "deployments": "write",
+              "discussions": "write",
+              "drives": "write",
+              "issues": "write",
+              "merge_queues": "write",
+              "metadata": "read",
+              "models": "read",
+              "packages": "write",
+              "pages": "write",
+              "pull_requests": "write",
+              "repository_hooks": "write",
+              "repository_projects": "write",
+              "security_events": "write",
+              "statuses": "write",
+              "vulnerability_alerts": "read"
+            },
+            "events": [
+              "branch_protection_rule",
+              "check_run",
+              "check_suite",
+              "create",
+              "delete",
+              "deployment",
+              "deployment_status",
+              "discussion",
+              "discussion_comment",
+              "fork",
+              "gollum",
+              "issues",
+              "issue_comment",
+              "label",
+              "merge_group",
+              "milestone",
+              "page_build",
+              "public",
+              "pull_request",
+              "pull_request_review",
+              "pull_request_review_comment",
+              "push",
+              "registry_package",
+              "release",
+              "repository",
+              "repository_dispatch",
+              "status",
+              "watch",
+              "workflow_dispatch",
+              "workflow_run"
+            ]
+          },
+          "pull_requests": [
+            {
+              "url": "https://api.github.com/repos/burkan2/hSUM/pulls/9",
+              "id": 4184959730,
+              "number": 9,
+              "head": {
+                "ref": "codex/canonical-alpha2-beta1-groundwork",
+                "sha": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+                "repo": {
+                  "id": 1310191503,
+                  "url": "https://api.github.com/repos/burkan2/hSUM",
+                  "name": "hSUM"
+                }
+              },
+              "base": {
+                "ref": "main",
+                "sha": "5599dec6a5bd50fed9c18d208741d1d25c22fd36",
+                "repo": {
+                  "id": 1310191503,
+                  "url": "https://api.github.com/repos/burkan2/hSUM",
+                  "name": "hSUM"
+                }
+              }
+            }
+          ]
+        },
+        "annotations": [
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/burkan2/hSUM/blob/b7086f9c331a5b8f16cf71601a7bd04b090ad6f3/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,3 @@
+baseline-before: ordinary-02 {'n': 10, 'p50': 124, 'p95': 135, 'worst': 135}
+candidate: ordinary-02 {'n': 10, 'p50': 97, 'p95': 99, 'worst': 99}
+baseline-after: ordinary-02 {'n': 10, 'p50': 124, 'p95': 128, 'worst': 128}

@@ -1,0 +1,36 @@
+{
+  "candidate": "b7086f9c331a5b8f16cf71601a7bd04b090ad6f3",
+  "qualification": false,
+  "result_digest_calls_recomputed": 684,
+  "measured_observations": 570,
+  "per_query_summaries_recomputed": 57,
+  "ordinary_means_ms_aba": [
+    42.75,
+    37.43333333333333,
+    42.21666666666667
+  ],
+  "ordinary_mean_reduction_vs_bracketing_control_percent": 11.887014515496286,
+  "broad_query_aba": [
+    {
+      "n": 10,
+      "p50": 124,
+      "p95": 135,
+      "worst": 135
+    },
+    {
+      "n": 10,
+      "p50": 97,
+      "p95": 99,
+      "worst": 99
+    },
+    {
+      "n": 10,
+      "p50": 124,
+      "p95": 128,
+      "worst": 128
+    }
+  ],
+  "author_audit": "pass",
+  "independent_review": "pass",
+  "artifact_zip_sha256": "f9bc92030b2af1d82c10d192c3b3c1194d50374b836d8897e0536ec08823bba8"
+}
