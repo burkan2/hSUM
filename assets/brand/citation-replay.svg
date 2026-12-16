@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 282" width="1080" height="282" role="img" aria-labelledby="title desc">
+  <title id="title">hSUM alpha.4 citation replay</title>
+  <desc id="desc">After edits to 22 files, all 50 saved citations returned identical passages and all 50 detected changed sources.</desc>
+  <rect width="1080" height="282" fill="#000A68"/>
+  <g fill="#CBD1FF" font-family="ui-monospace,monospace" font-size="19" letter-spacing="2">
+    <text x="47" y="47">hSUM  /  ALPHA.4</text>
+    <text x="1032" y="47" text-anchor="end">CITATION REPLAY  ·  MACOS ARM64</text>
+    <path d="M48 72H1032 M48 248H1032 M334 102V218 M703 102V218" stroke="#626DCB"/>
+    <g font-family="Georgia,serif" fill="white" font-size="86" letter-spacing="-2">
+      <text x="46" y="174">22</text>
+      <text x="378" y="174">50/50</text>
+      <text x="747" y="174">50/50</text>
+    </g>
+    <g letter-spacing="0" font-size="21">
+      <text x="48" y="215">files edited</text>
+      <text x="380" y="215">passages preserved</text>
+      <text x="749" y="215">changes flagged</text>
+    </g>
+  </g>
+</svg>
