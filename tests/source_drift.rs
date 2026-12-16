@@ -4,6 +4,7 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::os::unix::fs::symlink;
 use std::path::Path;
+use std::sync::Mutex;
 use std::time::Duration;
 
 use hsum::app::prepare_filesystem_snapshot;
@@ -15,6 +16,10 @@ use hsum::store::{DeleteConfirmations, FilesystemScope, IndexDb, OpenMode, Snaps
 
 mod support;
 use support::private_tempdir as tempdir;
+
+// The process-wide drift worker has one queue slot. Concurrent submissions
+// can legitimately return Unknown, but these tests need a completed probe.
+static DRIFT_PROBE: Mutex<()> = Mutex::new(());
 
 fn scope(root: &Path) -> FilesystemScope {
     FilesystemScope {
@@ -122,6 +127,7 @@ fn drift_reports_edit_delete_and_block_without_changing_stored_evidence() {
     let citation = search.results[0].citation();
     drop(database);
 
+    let _probe = DRIFT_PROBE.lock().unwrap();
     let unchanged = Status::read_with_drift(
         &index_path,
         &root,
@@ -205,6 +211,7 @@ fn drift_probe_blocks_a_symlinked_source_root_ancestor() {
         .unwrap();
     drop(database);
 
+    let _probe = DRIFT_PROBE.lock().unwrap();
     let report = Status::read_with_drift(
         &index_path,
         &alias.join("source"),
