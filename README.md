@@ -17,67 +17,62 @@
 </p>
 
 <p align="center">
-  <a href="#license"><img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue"></a>
-  <a href="https://www.rust-lang.org/tools/install"><img alt="Language: Rust 1.91" src="https://img.shields.io/badge/rust-1.91-orange?logo=rust"></a>
-  <a href="#connect-your-agent"><img alt="Interface: CLI and MCP" src="https://img.shields.io/badge/interface-CLI%20%2B%20MCP-8A63D2"></a>
-  <a href="outputs/IMPLEMENTATION_STATUS.md"><img alt="Status: alpha prerelease" src="https://img.shields.io/badge/status-alpha%20prerelease-9cf"></a>
-  <a href="#build-from-source"><img alt="Targets: macOS arm64 and Linux x86_64" src="https://img.shields.io/badge/targets-macOS%20arm64%20%7C%20Linux%20x86__64-informational"></a>
-  <a href="#storage-and-quota-behavior"><img alt="Network: none after build" src="https://img.shields.io/badge/network-none%20after%20build-2ea44f"></a>
+  <a href="#quickstart">Try the alpha</a> ·
+  <a href="https://hsum.burkankale.com/docs/0.1.0-alpha.4/">Docs</a> ·
+  <a href="docs/optional-integration.md">Propose an integration</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
+  <a href="SECURITY.md">Security</a>
 </p>
 
-<!--
-  Registry metrics are intentionally omitted while publish=false. Add them
-  only if a future release is actually published to crates.io, e.g.:
-  ![crates.io](https://img.shields.io/crates/v/hsum)
-  ![downloads](https://img.shields.io/crates/d/hsum)
--->
+hSUM gives coding agents a way to **reopen the exact code they cited**.
+Search a local repository from the CLI or through four read-only MCP tools.
+Each hit includes a passage and a citation tied to the indexed revision.
+After an edit, you can retrieve the original bytes and check whether the
+live file changed. The citation works while your local index retains that revision.
 
-<p align="center">
-  <b>Install</b>
-</p>
+## What happens when the code moves?
 
-<p align="center">
-  <a href="https://github.com/burkan2/hSUM/releases"><img alt="Verified user installer available" src="https://img.shields.io/badge/user%20installer-available-2ea44f?logo=github"></a>
-  &nbsp;
-  <a href="#quickstart"><img alt="Build from source" src="https://img.shields.io/badge/build%20from%20source-cargo%20build%20--release-2ea44f?logo=rust"></a>
-  &nbsp;
-  <img alt="cargo install: at v0.1.0" src="https://img.shields.io/badge/cargo%20install%20hsum-at%20v0.1.0-lightgrey">
-  <a href="https://github.com/burkan2/hSUM/releases"><img alt="GitHub alpha archives available" src="https://img.shields.io/badge/GitHub%20alpha%20archives-available-2ea44f?logo=github"></a>
-</p>
+[![hSUM alpha.4 on macOS arm64. 22 files edited, 50 of 50 passages preserved, 50 of 50 source changes flagged.](assets/brand/citation-replay.svg)](docs/citation-replay.md)
 
-<p align="center">
-  <sub>
-    Colored badges are clickable and go to the relevant section or page.
-    GitHub prereleases provide a checksum-verifying, no-<code>sudo</code>
-    installer plus prebuilt macOS arm64 and Linux x86_64 archives.
-    Published <code>cargo install</code> and <code>cargo binstall</code> remain
-    deferred while the crate has <code>publish = false</code>.
-    Alpha binaries are checksummed and carry GitHub build attestations, but
-    the macOS archive is <b>not</b> Apple-signed or notarized — see
-    <a href="#verifying-a-release">Verifying a release</a>.
-  </sub>
-</p>
+In one **alpha.4** run on macOS arm64, we indexed 46 Rust files (1,070 passages)
+and saved 50 results for `pub`. We inserted a line in each of the 22 matching
+files and reindexed. **All 50 citations returned the original bytes.**
+All 50 also flagged the changed file.
 
-<p align="center">
-  <a href="#connect-your-agent">Connect an agent</a> &nbsp;·&nbsp;
-  <a href="CONTRIBUTING.md">Contributing</a> &nbsp;·&nbsp;
-  <a href="TODOS.md">Roadmap</a> &nbsp;·&nbsp;
-  <a href="outputs/IMPLEMENTATION_STATUS.md">Status</a>
-</p>
+For example, `EvidencePassageOutput` moved from [line 1592](https://github.com/burkan2/hSUM/blob/a0b9da0d45298b1fcb620210fb8e821da6853a9d/src/mcp.rs#L1592)
+to 1593. The old citation still opened the earlier declaration.
 
-`hsum` is a local-first evidence engine for coding agents. It indexes one
-local source tree into immutable SQLite generations, then returns exact and
-BM25-ranked passages with canonical citations through a CLI or a read-only MCP
-stdio server. No account, model, daemon, telemetry, or network access is
-involved after the build.
-
-When something leaves your agent's context window, you lose it. `hsum` keeps
-the source below the session, maps deterministic routes back to it, and returns
-the passage with its citation intact.
+[Repeat this check](docs/citation-replay.md) · [Read the script](scripts/citation-replay.py).
+This single-query test measures citation integrity only. Agent accuracy,
+speed and cost were outside its scope.
 
 ## Quickstart
 
-Run this from the Git repository you want hSUM to index:
+**[v0.1.0-alpha.4](https://github.com/burkan2/hSUM/releases/tag/v0.1.0-alpha.4)**
+supports macOS arm64 and Linux x86_64. The tag is GPG-signed. Both archives
+have checksums and GitHub SBOM attestations. The Mac binary lacks Developer ID
+signing and notarization. [Verify the release](#verifying-a-release) and
+[review open dependency advisories](SECURITY.md#alpha4-dependency-review)
+before trying it in a disposable public checkout.
+
+For a **CLI-only trial**, put the extracted binary on your PATH. In a clone of
+hSUM, try the following. For another project, substitute a known identifier.
+
+```sh
+hsum init --dry-run
+hsum init
+hsum search EvidencePassageOutput
+hsum get '<citation from search>' --verify-source-hash
+```
+
+The index stores copies of eligible files in your user directory. Search runs
+locally without an account, model or telemetry. Run `hsum ingest` to refresh
+a manual index.
+
+**Using Codex?** The installer below registers a user-wide MCP server, updates
+user-level agent instructions and activates the current Git repository. A
+cloud-backed client may send returned passages to its provider. Use a
+repository you are authorized to index and share with that client.
 
 ### Ask your agent
 
@@ -87,11 +82,11 @@ checkout:
 ```text
 Install and smoke-test hSUM 0.1.0-alpha.4
 (https://github.com/burkan2/hSUM) for the current Git repository. User-level
-installation, user-level hSUM state, and the single Codex MCP registration are
-in scope; do not modify repository files. Confirm this is macOS arm64 or Linux
+installation, user-level hSUM state, agent guidance and one Codex MCP
+registration are in scope. Leave repository files unchanged. Confirm this is macOS arm64 or Linux
 x86_64. Download `install-hsum.sh` and `SHA256SUMS` from the exact
 `v0.1.0-alpha.4` GitHub release, verify the installer's SHA-256 entry before
-running it, and review the script. Run it with `--activate . --confirm`; on
+running it, and review the script. Run it with `--activate . --confirm`. On
 macOS, explain that this alpha is not Apple-notarized and add
 `--allow-unnotarized-alpha` only after I explicitly approve that required
 acknowledgement. Verify that installation reports four read-only tools and a
@@ -106,13 +101,11 @@ https://hsum.burkankale.com/llms.txt.
 ### Install from terminal
 
 > [!WARNING]
-> The macOS alpha is not Apple-notarized. The one-command install below includes
-> `--allow-unnotarized-alpha` as the explicit acknowledgement required to run
-> that binary. The flag has no effect on Linux. Remove it if you want the
-> installer to stop at the macOS warning instead.
+> On macOS, the installer may stop for approval. Only if you accept the
+> unnotarized alpha, append `--allow-unnotarized-alpha` to the install command.
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fsSL https://github.com/burkan2/hSUM/releases/download/v0.1.0-alpha.4/install-hsum.sh | bash -s -- --activate . --confirm --allow-unnotarized-alpha
+curl --proto '=https' --tlsv1.2 -fsSL https://github.com/burkan2/hSUM/releases/download/v0.1.0-alpha.4/install-hsum.sh | bash -s -- --activate . --confirm
 ```
 
 This pinned command installs into `XDG_BIN_HOME` or `~/.local/bin`, verifies the
@@ -152,7 +145,7 @@ curl --proto '=https' --tlsv1.2 -fsSL "$release/SHA256SUMS" \
   grep ' install-hsum.sh$' SHA256SUMS | shasum -a 256 -c -
 )
 bash "$install_tmp/install-hsum.sh" \
-  --activate . --confirm --allow-unnotarized-alpha
+  --activate . --confirm
 )
 ```
 
@@ -171,9 +164,11 @@ whatever the file looks like later.
 ## Connect your agent
 
 hSUM speaks MCP over stdio only. Codex uses one user-wide registration whose
-server derives an exact trusted repository from each task's working directory:
+server derives an exact trusted repository from each task's working directory.
+With the executable on your PATH, run
 
 ```bash
+export HSUM="$(command -v hsum)"
 "$HSUM" integration install codex --activate . --confirm
 "$HSUM" integration status codex
 ```
@@ -293,8 +288,8 @@ uses Unix filesystem and locking primitives on local storage; Windows is
 unsupported.
 
 ```bash
-git clone <your-reviewed-copy-of-this-repository>
-cd <repository>
+git clone https://github.com/burkan2/hSUM.git
+cd hSUM
 cargo build --locked --release
 ./target/release/hsum --version
 ```
@@ -704,6 +699,17 @@ Stable prerelease process exits:
 | `7` | Permission or resource failure, including disk/quota exhaustion |
 | `130` | Interrupted or cancelled |
 
+## Contribute or share a use case
+
+A typo fix, an unfinished draft PR or one example of a confusing result is
+welcome. [Start here](CONTRIBUTING.md) or
+[share a public example](https://github.com/burkan2/hSUM/issues/new?title=Use%20case%3A%20).
+Leave out private paths, code and indexes. [Report vulnerabilities privately](SECURITY.md).
+
+Want to help another project? [Copy an optional guide paragraph or a PR draft](docs/optional-integration.md).
+See the [brand guide](assets/brand/README.md), [roadmap](TODOS.md) and
+[alpha.2 implementation snapshot](outputs/IMPLEMENTATION_STATUS.md).
+
 ## Contributor checks
 
 The repository's local check command runs formatting, Clippy with warnings
@@ -724,18 +730,23 @@ cargo test --doc --all-features
 
 These checks are contributor evidence, not a substitute for the clean-machine
 release workflow, artifact verification, documentation, and signed-tag gates.
-Apple notarization and benchmark claims remain explicitly deferred. See
-[`outputs/IMPLEMENTATION_STATUS.md`](outputs/IMPLEMENTATION_STATUS.md) for a
-source-to-test evidence map and [`TODOS.md`](TODOS.md) for the remaining work.
+Apple notarization remains pending. See
+[`outputs/IMPLEMENTATION_STATUS.md`](outputs/IMPLEMENTATION_STATUS.md) for the
+alpha.2 source-to-test evidence map and [`TODOS.md`](TODOS.md) for the remaining work.
 
 ## Verifying a release
 
-The `v0.1.0-alpha.4` archives come from a GPG-signed tag and carry a
+From a clone with the release tag and the maintainer's trusted public key,
+run `git verify-tag v0.1.0-alpha.4`. The signing fingerprint is
+`CC347C55B843B385653132F0C963D2D0526C0B5B`.
+
+Download the [release archive and matching .sha256 file](https://github.com/burkan2/hSUM/releases/tag/v0.1.0-alpha.4).
+The release includes a
 `SHA256SUMS` manifest plus a GitHub SBOM attestation linking each archive to the
 workflow run and commit that produced it.
 
 ```bash
-# macOS example; use sha256sum -c on Linux.
+# On Linux use hsum-v0.1.0-alpha.4-x86_64-unknown-linux-gnu.tar.gz and sha256sum -c.
 asset=hsum-v0.1.0-alpha.4-aarch64-apple-darwin.zip
 shasum -a 256 -c "$asset.sha256"
 gh attestation verify "$asset" --repo burkan2/hSUM \
@@ -744,7 +755,7 @@ gh attestation verify "$asset" --repo burkan2/hSUM \
 
 The attestation is an SPDX SBOM attestation, so `--predicate-type` is required;
 without it `gh` looks for a provenance predicate and reports `no matching
-predicate found`. A successful verification prints nothing and exits `0`. Add
+predicate found`. Check for exit status `0`. Add
 `--format json` to inspect the signing workflow, tag, and commit.
 
 The Syft SBOMs are component inventories, but their Rust package
@@ -754,20 +765,10 @@ deterministic
 the release workflow attaches that inventory and includes it in `SHA256SUMS`.
 It is review evidence, not a legal conclusion.
 
-**The macOS archive is not Apple-signed or notarized in alpha.** hSUM has no
-Apple Developer account, so no Developer ID certificate exists to sign with.
-Gatekeeper will refuse the binary on first launch. After verifying the checksum
-and attestation above, clear the quarantine attribute yourself:
-
-```bash
-xattr -d com.apple.quarantine hsum
-```
-
-Only do that once the checksum and attestation both pass. Those two checks are
-what establish the binary's provenance in alpha; the quarantine flag is macOS
-asking for a trusted Developer ID signature and notarization hSUM cannot yet
-provide, not an independent verdict on the file. Apple signing and notarization
-are tracked for a later release.
+**macOS arm64** — The alpha lacks a Developer ID signature and notarization.
+If your device requires them, skip the binary. The installer requires
+explicit acknowledgement on macOS when Gatekeeper rejects the executable.
+A tag signature and an SBOM attestation do not confer Apple approval.
 
 ## License
 

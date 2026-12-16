@@ -1,7 +1,14 @@
 # Contributing to hSUM
 
-hSUM is made by the creator of ArgonGate, Burkan Alp Kale, and released as open source
-under the dual `MIT OR Apache-2.0` license. Contributions are welcome.
+A one-line correction is welcome. Edit a page on GitHub and open a PR
+directly. No issue or local Rust setup is needed for a docs fix. For work
+in progress, open a draft and say what you want help with.
+
+- **Confusing result?** [Tell us what happened](https://github.com/burkan2/hSUM/issues/new).
+  A public example, what you expected and what you saw are enough to start.
+  Keep private code, paths, tokens and index files out of reports.
+- **Security concern?** [Report it privately](SECURITY.md).
+- **Trying hSUM elsewhere?** [Start with an optional docs example](docs/optional-integration.md).
 
 ## Licensing of contributions
 
@@ -9,9 +16,11 @@ By opening a pull request you agree that your contribution is licensed under
 the same dual `MIT OR Apache-2.0` terms as the rest of the project, unless you
 state otherwise. No separate agreement or sign-off is required.
 
-## Before you open a pull request
+## Checking code changes
 
-Run the repository's local check gate; it must pass:
+Include a focused test where practical. Tell us what you tried and what
+remains untested. CI runs the full checks before merge. To run them locally
+with the pinned Rust toolchain, use
 
 ```bash
 cargo xtask check
