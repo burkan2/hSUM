@@ -1,8 +1,8 @@
 #![cfg(unix)]
 
 use std::fs;
-use std::os::unix::fs::PermissionsExt;
-use std::path::PathBuf;
+use std::os::unix::fs::symlink;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 use hsum::integration::{CodexIntegration, CodexRegistrationState, IntegrationError};
@@ -24,8 +24,9 @@ impl FakeCodex {
         let desired_hsum = root.path().join("hsum");
         fs::write(&state_file, state).unwrap();
         fs::write(&command_file, desired_hsum.as_os_str().as_encoded_bytes()).unwrap();
-        fs::write(&executable, fake_codex_script()).unwrap();
-        fs::set_permissions(&executable, fs::Permissions::from_mode(0o700)).unwrap();
+        // Running a freshly written script can race concurrent forks on Linux (ETXTBSY).
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/fake-codex.sh");
+        symlink(fixture, &executable).unwrap();
         Self {
             root,
             adapter: CodexIntegration::from_executable(executable),
@@ -48,6 +49,7 @@ impl FakeCodex {
             .current_dir(current_dir)
             .env("HSUM_HOME", home)
             .env("CODEX_HOME", home.join("codex"))
+            .env("HSUM_TEST_CODEX_ROOT", self.root.path())
             .env("PATH", std::env::join_paths(paths).unwrap())
             .env_remove("HSUM_INDEX")
             .env_remove("HSUM_PROJECT")
@@ -374,99 +376,4 @@ fn real_hsum_process_onboards_two_repositories_with_one_global_registration() {
             .count()
             >= 2
     );
-}
-
-fn fake_codex_script() -> &'static [u8] {
-    br#"#!/bin/sh
-set -eu
-root=$(dirname "$0")
-state_file="$root/state"
-command_file="$root/command"
-mode=$(tr -d '\n' < "$state_file")
-
-dynamic_entry() {
-  command=$(cat "$command_file")
-  printf '{"name":"hsum","enabled":true,"disabled_reason":null,"transport":{"type":"stdio","command":"%s","args":["mcp"],"env":null,"env_vars":[],"cwd":null},"enabled_tools":null,"disabled_tools":null,"startup_timeout_sec":null,"tool_timeout_sec":null}\n' "$command"
-}
-
-owned_entry() {
-  printf '{"name":"hsum","enabled":true,"transport":{"type":"stdio","command":"/old/hsum","args":["mcp"],"env":null,"env_vars":[],"cwd":null},"enabled_tools":null,"disabled_tools":null}\n'
-}
-
-conflict_entry() {
-  printf '{"name":"hsum","enabled":true,"transport":{"type":"stdio","command":"/opt/foreign-tool","args":["serve"],"env":null,"env_vars":[],"cwd":null},"enabled_tools":null,"disabled_tools":null}\n'
-}
-
-http_entry() {
-  printf '{"name":"hsum","enabled":true,"transport":{"type":"streamable_http","url":"https://example.invalid/mcp"},"enabled_tools":null,"disabled_tools":null}\n'
-}
-
-if [ "${1:-}" = "mcp" ] && [ "${2:-}" = "get" ]; then
-  case "$mode" in
-    absent)
-      printf "Error: No MCP server named 'hsum' found.\n" >&2
-      exit 1
-      ;;
-    exact)
-      dynamic_entry
-      ;;
-    legacy)
-      printf '{"name":"hsum","enabled":true,"transport":{"type":"stdio","command":"/old/hsum","args":["mcp","--binding","123e4567-e89b-42d3-a456-426614174000"],"env":null,"env_vars":[],"cwd":null},"enabled_tools":null,"disabled_tools":null}\n'
-      ;;
-    stale|write_failed|mismatch|concurrent)
-      owned_entry
-      ;;
-    conflict)
-      conflict_entry
-      ;;
-    http)
-      http_entry
-      ;;
-    concurrent_conflict)
-      printf 'concurrent_retry' > "$state_file"
-      conflict_entry
-      ;;
-    malformed)
-      printf '{'
-      ;;
-    *)
-      printf 'unexpected fake state: %s\n' "$mode" >&2
-      exit 2
-      ;;
-  esac
-  exit 0
-fi
-
-if [ "${1:-}" = "mcp" ] && [ "${2:-}" = "add" ]; then
-  if [ "$mode" = "write_failed" ]; then
-    printf 'simulated Codex write failure\n' >&2
-    exit 1
-  fi
-  printf '%s' "${5:-}" > "$command_file"
-  case "$mode" in
-    mismatch)
-      ;;
-    concurrent)
-      printf 'concurrent_conflict' > "$state_file"
-      ;;
-    concurrent_retry)
-      printf 'exact' > "$state_file"
-      ;;
-    *)
-      printf 'exact' > "$state_file"
-      ;;
-  esac
-  printf "Added global MCP server 'hsum'.\n"
-  exit 0
-fi
-
-if [ "${1:-}" = "mcp" ] && [ "${2:-}" = "remove" ]; then
-  printf 'absent' > "$state_file"
-  printf "Removed global MCP server 'hsum'.\n"
-  exit 0
-fi
-
-printf 'unsupported fake Codex invocation\n' >&2
-exit 2
-"#
 }
