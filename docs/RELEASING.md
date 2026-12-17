@@ -66,6 +66,10 @@ The workflow imports only that key and runs `git verify-tag` before it builds
 or publishes an asset. The operator should keep the private signing key outside
 GitHub and rotate the public key deliberately through a reviewed pull request.
 
+Record each change in the [public key history](release-keys.md). Check
+the new public key against its fingerprint in an isolated keyring before
+updating both repository variables. Keep historical verification keys.
+
 ## Candidate evidence
 
 The `CI` workflow runs on clean GitHub-hosted Linux x86_64 and macOS arm64
