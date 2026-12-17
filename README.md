@@ -1,50 +1,57 @@
 <p align="center">
-  <img
-    src="assets/brand/hSUMfinal.png"
-    alt="Three classical robed figures rendered as a blue two-tone engraving against an etched pastoral background"
-    width="100%"
-  >
+  <img src="assets/brand/ai-code-search.png" width="100%" alt="hSUM AI code search. In 100 searches on our codebase, experimental hSUM hybrid was 12.4 times faster than QMD. Median time was 0.55 seconds versus 6.90 seconds.">
 </p>
 
-<h1 align="center">hSUM: Stateful Understanding &amp; Memory</h1>
+# hSUM · AI code search
 
-<p align="center">
-  <strong>Local evidence for agents.</strong>
-</p>
+hSUM lets your AI search the code on your computer. You can reopen
+the exact lines it cited, even after you edit the file.
 
-<p align="center">
-  Keep the source. Return the passage.
-</p>
+Our experimental search was **12.4× faster than QMD**, another AI search tool.
+Across 100 searches on hSUM’s own codebase, the median search took
+**0.55 seconds** with hSUM and 6.90 seconds with QMD.
 
-<p align="center">
-  <a href="#quickstart">Try the alpha</a> ·
-  <a href="https://hsum.burkankale.com/docs/0.1.0-alpha.4/">Docs</a> ·
-  <a href="docs/optional-integration.md">Propose an integration</a> ·
-  <a href="CONTRIBUTING.md">Contribute</a> ·
-  <a href="SECURITY.md">Security</a>
-</p>
+hSUM hybrid found a match in **2.2× as many searches** as ripgrep,
+a text search tool. We counted a match when at least one of the first ten
+results was relevant. hSUM found one in **73 of 100** searches, QMD in 57
+and ripgrep in 33.
 
-hSUM gives coding agents a way to **reopen the exact code they cited**.
-Search a local repository from the CLI or through four read-only MCP tools.
-Each hit includes a passage and a citation tied to the indexed revision.
-After an edit, you can retrieve the original bytes and check whether the
-live file changed. The citation works while your local index retains that revision.
+[**Try hSUM alpha.4**](#quickstart) · The public release uses keyword search.
+Hybrid search is experimental.
 
-## What happens when the code moves?
+## Public alpha.4 search results
+
+![Public hSUM alpha.4 ranked a relevant file first 67% more often than ripgrep. First-result rates were 46.7% for hSUM, 32% for git grep and 28% for ripgrep.](assets/brand/alpha4-results.png)
+
+We ran the same 25 searches on three fresh indexes. **hSUM alpha.4 put a
+relevant file first 67% more often than ripgrep** on average.
+
+<details>
+<summary>See the results, timings and test setup</summary>
+
+![In the experimental test, 73 of 100 searches found a relevant result in the first ten with hSUM hybrid, 57 with QMD and 33 with ripgrep.](assets/brand/hybrid-results.png)
+
+Both tests used hSUM’s own code, tests and documentation on macOS arm64.
+The 100-search test measured the first ten results. The 25-search test
+measured the first file. Both grep tools searched for literal text.
+
+[Read the methods and results](docs/search-benchmarks.md)
+
+</details>
+
+## Reopen the code your AI cited
 
 [![hSUM alpha.4 on macOS arm64. 22 files edited, 50 of 50 passages preserved, 50 of 50 source changes flagged.](assets/brand/citation-replay.svg)](docs/citation-replay.md)
 
-In one **alpha.4** run on macOS arm64, we indexed 46 Rust files (1,070 passages)
-and saved 50 results for `pub`. We inserted a line in each of the 22 matching
-files and reindexed. **All 50 citations returned the original bytes.**
-All 50 also flagged the changed file.
+We saved 50 citations, added a line to each of the 22 files they came from
+and refreshed the index. **All 50 reopened the original code** and flagged
+the file change.
 
 For example, `EvidencePassageOutput` moved from [line 1592](https://github.com/burkan2/hSUM/blob/a0b9da0d45298b1fcb620210fb8e821da6853a9d/src/mcp.rs#L1592)
-to 1593. The old citation still opened the earlier declaration.
+to 1593. The citation still opened the earlier declaration. Citations work
+while your local index keeps the original version.
 
-[Repeat this check](docs/citation-replay.md) · [Read the script](scripts/citation-replay.py).
-This single-query test measures citation integrity only. Agent accuracy,
-speed and cost were outside its scope.
+[Repeat the test](docs/citation-replay.md) · [Read the script](scripts/citation-replay.py)
 
 ## Quickstart
 
@@ -701,6 +708,8 @@ Stable prerelease process exits:
 
 ## Contribute or share a use case
 
+[Documentation](https://hsum.burkankale.com/docs/0.1.0-alpha.4/) · [Propose an integration](docs/optional-integration.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 A typo fix, an unfinished draft PR or one example of a confusing result is
 welcome. [Start here](CONTRIBUTING.md) or
 [share a public example](https://github.com/burkan2/hSUM/issues/new?title=Use%20case%3A%20).
@@ -772,7 +781,7 @@ A tag signature and an SBOM attestation do not confer Apple approval.
 
 ## License
 
-Made by the creator of ArgonGate, Burkan Alp Kale.
+Burkan Alp Kale, creator of ArgonGate, built hSUM (Stateful Understanding & Memory).
 
 Licensed under either of
 
@@ -782,9 +791,3 @@ Licensed under either of
 at your option. Unless you state otherwise, any contribution you submit is
 dual licensed as above. Brand image provenance is recorded in
 [`assets/brand/PROVENANCE.md`](assets/brand/PROVENANCE.md).
-
----
-
-<p align="center">
-  <em>The source is not the answer. It is what an answer must survive.</em>
-</p>
