@@ -744,9 +744,11 @@ alpha.2 source-to-test evidence map and [`TODOS.md`](TODOS.md) for the remaining
 
 ## Verifying a release
 
-From a clone with the release tag and the maintainer's trusted public key,
-run `git verify-tag v0.5.0`. The signing fingerprint is
-`CC347C55B843B385653132F0C963D2D0526C0B5B`.
+hSUM v0.5.0 uses a new [release signing key](docs/release-keys.md).
+Check the full fingerprint before importing the key and running
+`git verify-tag v0.5.0`.
+
+`45C8AC496C331A3A2E2A96E8CA600F2613F805B8`
 
 Download the [release archive and matching .sha256 file](https://github.com/burkan2/hSUM/releases/tag/v0.5.0).
 The release includes a
