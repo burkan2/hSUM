@@ -2,11 +2,12 @@
 
 ## Supported releases
 
-Security fixes target the latest published hSUM alpha release. Alpha releases
-are intentionally narrow: macOS arm64 and Linux x86_64 on local filesystems.
+Security fixes target the latest published hSUM release. Supported platforms include macOS arm64 and Linux x86_64 on local filesystems.
 Windows and every unlisted platform are unsupported.
 
 ## Alpha.4 dependency review
+
+v0.5.0 keeps the same dependency versions. This review still applies.
 
 On 2026-12-16, `cargo deny --locked check advisories` against the published
 alpha.4 lockfile and [RustSec snapshot 6ec1da0](https://github.com/RustSec/advisory-db/tree/6ec1da012ca7d3ca50dbd106194d42cbf6d84f3b)
@@ -24,7 +25,7 @@ establish reachability in hSUM. Review is open.
 | tokio 1.53.0 | [0386](https://rustsec.org/advisories/RUSTSEC-2026-0386.html) |
 
 Keep trials optional and isolated. Avoid sensitive repositories and required CI
-integrations pending review. The published macOS alpha has no Developer ID
+integrations pending review. The published macOS build has no Developer ID
 signature or notarization. [Release verification](README.md#verifying-a-release)
 covers the signed tag, checksums and archive SBOM attestations.
 

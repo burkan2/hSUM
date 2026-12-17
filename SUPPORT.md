@@ -1,7 +1,7 @@
 # Support
 
-hSUM is an alpha-stage, local-first CLI and MCP server. Public support covers
-the latest GitHub alpha release on macOS arm64 and Linux x86_64 local filesystems.
+hSUM is a local-first CLI and MCP server. Public support covers
+the latest GitHub release on macOS arm64 and Linux x86_64 local filesystems.
 
 - Use GitHub Issues for reproducible bugs and documentation gaps.
 - Use GitHub Discussions for usage questions and design ideas, once enabled.

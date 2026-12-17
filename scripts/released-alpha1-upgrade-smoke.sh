@@ -15,13 +15,13 @@ if [ ! -x "$current_binary" ]; then
   exit 2
 fi
 
-case "$("$current_binary" --version)" in
-  "hsum 0.1.0-alpha.4") ;;
-  *)
-    echo "upgrade smoke requires an hsum 0.1.0-alpha.4 candidate" >&2
-    exit 2
-    ;;
-esac
+repository_root=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+version=$(awk -F '"' '$1 ~ /^version = / { print $2; exit }' "$repository_root/Cargo.toml")
+test -n "$version"
+if [ "$("$current_binary" --version)" != "hsum $version" ]; then
+  echo "upgrade smoke requires an hsum $version candidate" >&2
+  exit 2
+fi
 
 case "$(uname -s):$(uname -m)" in
   Linux:x86_64)
