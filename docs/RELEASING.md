@@ -1,16 +1,14 @@
-# Releasing hSUM alpha builds
+# Releasing hSUM
 
-This runbook describes the public alpha release train: a GitHub prerelease with
-source, verified archives, checksums, and GitHub artifact attestations. It
-deliberately does not publish to crates.io.
+Publish numbered GitHub releases from main with signed tags in the form
+`vMAJOR.MINOR.PATCH`. Update `docs/release-notes.md` for each version.
+The workflow publishes archives, checksums and GitHub attestations.
+Cargo publishing remains disabled.
 
-**Alpha is not Developer ID-signed or notarized.** The linker gives the macOS
-binary an ad-hoc signature, but the project has no Apple Developer account or
-Developer ID certificate and cannot notarize it. The release workflow detects
-the missing credentials, emits a warning, and publishes anyway. Provenance in
-alpha rests on the GPG-signed tag, `SHA256SUMS`, and GitHub attestations — not
-on an Apple identity. Do not describe alpha macOS archives as Developer
-ID-signed or notarized anywhere in public material.
+**The current macOS binary lacks Developer ID signing and notarization.**
+The linker gives it an ad-hoc signature. The workflow warns when Apple
+credentials are absent. Check the published binary before describing its
+signing status.
 
 ## One-time GitHub setup
 
@@ -33,7 +31,7 @@ than it needs.
 
 ## Required GitHub Actions secrets
 
-These secrets are **optional in alpha and currently unset**, so the macOS
+These secrets are **optional and currently unset**, so the macOS
 archive ships without a Developer ID signature or notarization. Signing is
 enabled by setting `APPLE_SIGNING_IDENTITY`; once it is present the workflow
 requires the full set below and fails if any one is missing. Add them only after
@@ -111,7 +109,7 @@ bash scripts/generate-license-inventory.sh \
 ```
 
 Each target also emits an SPDX SBOM using Syft through the Anchore action. The
-SBOM is attached to the prerelease and cryptographically linked to its archive
+SBOM is attached to the release and cryptographically linked to its archive
 by the GitHub SBOM attestation. Syft's Cargo catalog can leave SPDX license
 fields as `NOASSERTION`, so the workflow separately generates a deterministic
 inventory from every package declaration returned by locked, offline Cargo
@@ -141,7 +139,7 @@ all-target graph first; the generator then runs Cargo metadata in offline mode.
 4. The tag triggers `.github/workflows/release.yml`. It repeats the release
    checks, renders a version-pinned `install-hsum.sh`, creates checksums and
    GitHub provenance attestations, assembles all assets in a draft, then
-   publishes the GitHub prerelease. While no Apple
+   publishes the GitHub release. While no Apple
    credentials are configured it logs a warning and publishes a macOS archive
    with only the linker's ad-hoc signature; when signing is enabled it also
    Developer ID-signs and notarizes that archive.
@@ -162,13 +160,13 @@ Users can verify an archive and its matching per-asset checksum file from
 
 ```bash
 # macOS example; use sha256sum -c on Linux.
-asset=hsum-v0.1.0-alpha.4-aarch64-apple-darwin.zip
+asset=hsum-v0.5.0-aarch64-apple-darwin.zip
 shasum -a 256 -c "$asset.sha256"
 gh attestation verify "$asset" --repo burkan2/hSUM \
   --predicate-type https://spdx.dev/Document/v2.3
 ```
 
-Those two checks are the whole provenance story in alpha. The macOS executable
+Those two checks are the whole provenance story. The macOS executable
 has only a linker-generated ad-hoc signature, so `codesign --verify hsum`
 succeeds, but it has no Developer ID identity and is not notarized; Gatekeeper
 will still block it. Users clear quarantine with
@@ -176,7 +174,7 @@ will still block it. Users clear quarantine with
 is enabled, the macOS executable must additionally pass
 `codesign --verify --deep --strict hsum` after extraction. The published
 installer performs the same checksum verification without `sudo` and requires
-an explicit unsigned-alpha acknowledgement on macOS.
+an explicit acknowledgement via `--allow-unnotarized` on macOS.
 
 ## Rollback and compromise
 

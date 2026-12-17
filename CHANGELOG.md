@@ -1,7 +1,14 @@
 # Changelog
 
 All notable public changes are documented here. hSUM follows semantic versioning
-for its release tags. During alpha, only the current tagged release is supported.
+for its release tags. Only the current tagged release is supported.
+
+## 0.5.0 — 2026-12-17
+
+- hSUM now ships numbered GitHub releases for macOS arm64 and Linux x86_64.
+  Keyword search, citation replay and index compatibility carry over from alpha.4.
+- The macOS installer accepts `--allow-unnotarized` and keeps the old flag as an alias.
+- Dependencies are unchanged. See the [open review](SECURITY.md).
 
 ## 0.1.0-alpha.4 — 2026-07-29
 

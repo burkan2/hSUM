@@ -132,7 +132,7 @@ export PATH="$fake_bin:$PATH"
 
 installer_arguments=(--confirm --activate "$repository")
 if [ "$(uname -s)" = "Darwin" ]; then
-  installer_arguments+=(--allow-unnotarized-alpha)
+  installer_arguments+=(--allow-unnotarized)
 fi
 "$rendered_installer" "${installer_arguments[@]}" > "$trial_root/install.txt"
 

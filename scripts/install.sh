@@ -7,11 +7,11 @@ template_version_marker="@HSUM""_VERSION@"
 repository="burkan2/hSUM"
 activate_path=""
 confirmed=false
-allow_unnotarized_alpha=false
+allow_unnotarized=false
 
 usage() {
   printf '%s\n' \
-    "usage: install-hsum.sh --confirm [--activate PATH] [--allow-unnotarized-alpha]" \
+    "usage: install-hsum.sh --confirm [--activate PATH] [--allow-unnotarized]" \
     "" \
     "Installs a pinned hSUM release into XDG_BIN_HOME or ~/.local/bin, then" \
     "registers Codex and activates the selected repository (default: current Git root)."
@@ -28,8 +28,8 @@ while [ "$#" -gt 0 ]; do
       confirmed=true
       shift
       ;;
-    --allow-unnotarized-alpha)
-      allow_unnotarized_alpha=true
+    --allow-unnotarized|--allow-unnotarized-alpha)
+      allow_unnotarized=true
       shift
       ;;
     -h|--help)
@@ -145,10 +145,10 @@ extracted="$extract_dir/hsum"
 chmod 700 "$extracted"
 
 if [ "$(uname -s)" = "Darwin" ] && ! spctl --assess --type execute "$extracted" 2>/dev/null; then
-  if [ "$allow_unnotarized_alpha" != true ]; then
+  if [ "$allow_unnotarized" != true ]; then
     printf '%s\n' \
-      "The verified macOS alpha is not Developer ID-notarized." \
-      "After reviewing this limitation, repeat with --allow-unnotarized-alpha." >&2
+      "The verified macOS build is not Developer ID-notarized." \
+      "After reviewing this limitation, repeat with --allow-unnotarized." >&2
     exit 2
   fi
   xattr -d com.apple.quarantine "$extracted" 2>/dev/null || true
