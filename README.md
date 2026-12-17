@@ -27,7 +27,7 @@ v0.5 uses keyword search. Hybrid search is experimental.
 We ran the same 25 searches on three fresh indexes. **hSUM v0.5 put a
 relevant file first 71% more often than ripgrep** on average.
 
-<details>
+<details open>
 <summary>See the results, timings and test setup</summary>
 
 ![In the experimental test, 73 of 100 searches found a relevant result in the first ten with hSUM hybrid, 57 with QMD and 33 with ripgrep.](assets/brand/hybrid-results.png)
