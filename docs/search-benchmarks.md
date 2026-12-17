@@ -42,9 +42,9 @@ first three for all 35 exact-term queries. It did so for 23.
 
 [100-query report][study] · [Per-query results][raw] · [Scoring and reproduction][protocol]
 
-## Public alpha.4 ranked a relevant file first 67% more often than ripgrep
+## hSUM v0.5 ranked a relevant file first 71% more often than ripgrep
 
-We ran a separate test using the [published macOS arm64 executable][release].
+We ran a separate test using the [local v0.5.0 macOS arm64 release build][release].
 We repeated 25 searches on three fresh indexes of the same files.
 A first result counted if the file contained a direct answer or supporting
 evidence. hSUM ranked files by relevance. The grep tools returned literal
@@ -52,33 +52,33 @@ matches in file order.
 
 | Tool | Relevant first files per 25 searches | Mean rate | Lookup time |
 |---|---:|---:|---:|
-| **hSUM alpha.4** | **12, 12, 11** | **46.7%** | 129.2 ms |
-| git grep | 8, 8, 8 | 32% | 18.0 ms |
-| ripgrep | 7, 7, 7 | 28% | 7.4 ms |
+| **hSUM v0.5** | **12, 12, 12** | **48%** | 180.7 ms |
+| git grep | 8, 8, 8 | 32% | 39.4 ms |
+| ripgrep | 7, 7, 7 | 28% | 14.9 ms |
 
-Across the three builds, hSUM put a relevant file first 35 times and ripgrep
-did so 21 times. The relative increase was **67%** (35 / 21 − 1), a difference
-of 18.7 percentage points. These were the same 25 searches repeated across builds.
+Across the three builds, hSUM put a relevant file first 36 times and ripgrep
+did so 21 times. The relative increase was **71%** (36 / 21 − 1), a difference
+of 20.0 percentage points. These were the same 25 searches repeated across builds.
 
-### Reproduce the alpha test
+### Reproduce the keyword test
 
 On December 17, 2026, we used the [25-query stability test][method] from
-commit [c2786e7][revision] and the public alpha.4 binary. The source
+commit [c2786e7][revision] and the local v0.5.0 release build. The source
 checkout contained unrelated untracked files. All three builds used
 the same clean snapshot of 142 indexed documents and 3,230 passages.
 We used ripgrep 16.0.0 and git grep 2.50.1 with 20 lines of context.
 We timed each search five times. The lookup column averages the three
 per-build medians. Duplicate passages from a file counted once.
 
-From that benchmark commit, point the test at the verified release binary.
+From that benchmark commit, point the test at the v0.5 executable.
 
 ```sh
 python3 benches/agent_ab/benchmark.py stability \
   --hsum /absolute/path/to/hsum \
-  --output /tmp/hsum-alpha4-stability.json
+  --output /tmp/hsum-v05-stability.json
 ```
 
-[Download the 225 measurements and timing samples](alpha4-search-results.csv) · [Check how citations survive edits](citation-replay.md)
+[Download the 225 measurements and timing samples](v05-search-results.csv) · [Check how citations survive edits](citation-replay.md)
 
 [study]: https://github.com/burkan2/hSUM/blob/c2786e7d3ce8ac6354724e6f5c881bc18346daf9/eval/results/heldout-v1-2026-08-02-macos-arm64.md
 [raw]: https://github.com/burkan2/hSUM/blob/c2786e7d3ce8ac6354724e6f5c881bc18346daf9/eval/results/heldout-v1-2026-08-02-macos-arm64.json

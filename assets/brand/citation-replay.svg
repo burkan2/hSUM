@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 282" width="1080" height="282" role="img" aria-labelledby="title desc">
-  <title id="title">hSUM alpha.4 citation replay</title>
+  <title id="title">hSUM v0.5 citation replay</title>
   <desc id="desc">After edits to 22 files, all 50 saved citations returned identical passages and all 50 detected changed sources.</desc>
   <rect width="1080" height="282" fill="#000A68"/>
   <g fill="#CBD1FF" font-family="ui-monospace,monospace" font-size="19" letter-spacing="2">
-    <text x="47" y="47">hSUM  /  ALPHA.4</text>
+    <text x="47" y="47">hSUM  /  v0.5</text>
     <text x="1032" y="47" text-anchor="end">CITATION REPLAY  ·  MACOS ARM64</text>
     <path d="M48 72H1032 M48 248H1032 M334 102V218 M703 102V218" stroke="#626DCB"/>
     <g font-family="Georgia,serif" fill="white" font-size="86" letter-spacing="-2">
