@@ -12,7 +12,7 @@ beside every [graphic](citation-replay.svg). See [image provenance](PROVENANCE.m
 Put the release, sample, unit and [method](../../docs/citation-replay.md) next
 to a result. Separate results from development builds and shipped archives.
 Describe the signed tag, checksums, archive attestations and Apple status
-individually. Keep the alpha label visible wherever someone can install.
+individually. Show the current version by every install link. Use **v0.5** in headlines and **v0.5.0** for the release tag.
 
 For another repository, lead with its own task and a commit link.
 [Offer an optional example](../../docs/optional-integration.md) that contributors

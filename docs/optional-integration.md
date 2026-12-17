@@ -10,7 +10,7 @@ Follow the project's contribution policy. If the fit is unclear, ask first.
 > While working on [issue], I needed to reopen [symbol] after [specific edit].
 > I maintain hSUM, a local source search tool that can reopen a saved passage
 > after a file changes. Would a short optional note in [existing guide] help
-> contributors here? The current release is an alpha. The change would be
+> contributors here? The change would be
 > documentation only.
 
 Adapt the disclosure to your actual role. Skip the proposal if you cannot
@@ -42,7 +42,7 @@ makes its citations unusable.
 ## Suggested paragraph for a contributor guide
 
 > **Optional local search.** To revisit a passage after editing [file], you
-> can try [hSUM alpha.4](https://github.com/burkan2/hSUM#quickstart) on macOS
+> can try [hSUM v0.5](https://github.com/burkan2/hSUM#quickstart) on macOS
 > arm64 or Linux x86_64. Review the release limits first. Search for [symbol]
 > and save the citation. Only the original local index can resolve it.
 > Use a commit permalink in shared reviews. The normal workflow is unchanged.

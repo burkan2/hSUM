@@ -1,4 +1,4 @@
-"""Replay the public alpha.4 citation check in a disposable source tree."""
+"""Replay the public hSUM citation check in a disposable source tree."""
 
 import json
 import os
@@ -66,6 +66,6 @@ def replay(tmp, binary):
 if __name__ == "__main__":
     executable = shutil.which(sys.argv[1] if len(sys.argv) > 1 else "hsum")
     if not executable:
-        raise SystemExit("Pass the path to the extracted alpha.4 hsum binary")
+        raise SystemExit("Pass the path to the extracted hsum binary")
     with tempfile.TemporaryDirectory() as directory:
         replay(Path(directory).resolve(), str(Path(executable).resolve()))

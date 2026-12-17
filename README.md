@@ -4,10 +4,12 @@
 
 # hSUM · AI code search
 
+**[v0.5 now out ↗](https://github.com/burkan2/hSUM/releases/tag/v0.5.0)** · [Try it on Mac or Linux](#quickstart)
+
 hSUM lets your AI search the code on your computer. You can reopen
 the exact lines it cited, even after you edit the file.
 
-Our experimental search was **12.4× faster than QMD**, another AI search tool.
+Our experimental hybrid search was **12.4× faster than QMD**, another AI search tool.
 Across 100 searches on hSUM’s own codebase, the median search took
 **0.55 seconds** with hSUM and 6.90 seconds with QMD.
 
@@ -16,15 +18,14 @@ a text search tool. We counted a match when at least one of the first ten
 results was relevant. hSUM found one in **73 of 100** searches, QMD in 57
 and ripgrep in 33.
 
-[**Try hSUM alpha.4**](#quickstart) · The public release uses keyword search.
-Hybrid search is experimental.
+## v0.5 keyword search
 
-## Public alpha.4 search results
+v0.5 uses keyword search. Hybrid search is experimental.
 
-![Public hSUM alpha.4 ranked a relevant file first 67% more often than ripgrep. First-result rates were 46.7% for hSUM, 32% for git grep and 28% for ripgrep.](assets/brand/alpha4-results.png)
+![hSUM v0.5 ranked a relevant file first 71% more often than ripgrep. First-result rates were 48% for hSUM, 32% for git grep and 28% for ripgrep.](assets/brand/v05-results.png)
 
-We ran the same 25 searches on three fresh indexes. **hSUM alpha.4 put a
-relevant file first 67% more often than ripgrep** on average.
+We ran the same 25 searches on three fresh indexes. **hSUM v0.5 put a
+relevant file first 71% more often than ripgrep** on average.
 
 <details>
 <summary>See the results, timings and test setup</summary>
@@ -41,7 +42,7 @@ measured the first file. Both grep tools searched for literal text.
 
 ## Reopen the code your AI cited
 
-[![hSUM alpha.4 on macOS arm64. 22 files edited, 50 of 50 passages preserved, 50 of 50 source changes flagged.](assets/brand/citation-replay.svg)](docs/citation-replay.md)
+[![hSUM v0.5 on macOS arm64. 22 files edited, 50 of 50 passages preserved, 50 of 50 source changes flagged.](assets/brand/citation-replay.svg)](docs/citation-replay.md)
 
 We saved 50 citations, added a line to each of the 22 files they came from
 and refreshed the index. **All 50 reopened the original code** and flagged
@@ -55,7 +56,7 @@ while your local index keeps the original version.
 
 ## Quickstart
 
-**[v0.1.0-alpha.4](https://github.com/burkan2/hSUM/releases/tag/v0.1.0-alpha.4)**
+**[v0.5.0](https://github.com/burkan2/hSUM/releases/tag/v0.5.0)**
 supports macOS arm64 and Linux x86_64. The tag is GPG-signed. Both archives
 have checksums and GitHub SBOM attestations. The Mac binary lacks Developer ID
 signing and notarization. [Verify the release](#verifying-a-release) and
@@ -87,21 +88,21 @@ Copy this prompt into your coding agent to run the quickstart from an existing
 checkout:
 
 ```text
-Install and smoke-test hSUM 0.1.0-alpha.4
+Install and smoke-test hSUM 0.5.0
 (https://github.com/burkan2/hSUM) for the current Git repository. User-level
 installation, user-level hSUM state, agent guidance and one Codex MCP
 registration are in scope. Leave repository files unchanged. Confirm this is macOS arm64 or Linux
 x86_64. Download `install-hsum.sh` and `SHA256SUMS` from the exact
-`v0.1.0-alpha.4` GitHub release, verify the installer's SHA-256 entry before
+`v0.5.0` GitHub release, verify the installer's SHA-256 entry before
 running it, and review the script. Run it with `--activate . --confirm`. On
-macOS, explain that this alpha is not Apple-notarized and add
-`--allow-unnotarized-alpha` only after I explicitly approve that required
+macOS, explain that this build is not Apple-notarized and add
+`--allow-unnotarized` only after I explicitly approve that required
 acknowledgement. Verify that installation reports four read-only tools and a
 successful citation round trip, and that `hsum integration status codex
 --json` reports both the registration and agent policy as `current`. Do not
 ask me to copy TOML, edit Codex configuration, or restart Codex. Report each
 command and result, including any failure. Documentation is at
-https://hsum.burkankale.com/docs/0.1.0-alpha.4/ and
+https://hsum.burkankale.com/docs/0.5.0/ and
 https://hsum.burkankale.com/llms.txt.
 ```
 
@@ -109,10 +110,10 @@ https://hsum.burkankale.com/llms.txt.
 
 > [!WARNING]
 > On macOS, the installer may stop for approval. Only if you accept the
-> unnotarized alpha, append `--allow-unnotarized-alpha` to the install command.
+> unnotarized build, append `--allow-unnotarized` to the install command.
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fsSL https://github.com/burkan2/hSUM/releases/download/v0.1.0-alpha.4/install-hsum.sh | bash -s -- --activate . --confirm
+curl --proto '=https' --tlsv1.2 -fsSL https://github.com/burkan2/hSUM/releases/download/v0.5.0/install-hsum.sh | bash -s -- --activate . --confirm
 ```
 
 This pinned command installs into `XDG_BIN_HOME` or `~/.local/bin`, verifies the
@@ -139,7 +140,7 @@ into a temporary directory, verifies the installer, then runs the same install:
 (
 set -eu
 set -o pipefail
-version=0.1.0-alpha.4
+version=0.5.0
 release="https://github.com/burkan2/hSUM/releases/download/v$version"
 install_tmp="$(mktemp -d)"
 trap 'rm -rf "$install_tmp"' EXIT
@@ -163,10 +164,8 @@ confirm the command returns evidence. Every result carries an immutable
 whatever the file looks like later.
 
 > [!NOTE]
-> This is an alpha. The
-> [`v0.1.0-alpha.4` GitHub prerelease](https://github.com/burkan2/hSUM/releases/tag/v0.1.0-alpha.4)
-> provides checksummed artifacts for macOS arm64 and Linux x86_64. The crate
-> remains `publish = false`, so `cargo install` is unavailable.
+> Download hSUM from [GitHub Releases](https://github.com/burkan2/hSUM/releases/tag/v0.5.0).
+> The crate remains unpublished.
 
 ## Connect your agent
 
@@ -256,7 +255,7 @@ Use each system for the material it stores:
 
 hSUM and each memory tool keep separate indexes and databases. hSUM does not
 read another tool's SQLite database, vector store, worker, hooks, or cloud API.
-In alpha.4, hSUM indexes supported files inside an authorized repository. If a
+In v0.5, hSUM indexes supported files inside an authorized repository. If a
 memory tool writes supported Markdown or text files into that repository, hSUM
 includes them in the corpus. hSUM may return that content to the MCP client,
 which may forward it to a model provider under the client's policy.
@@ -271,14 +270,14 @@ agent instructions in place. hSUM sends no corpus data to a model or service;
 check the memory system's policy for its storage, embeddings, and compression
 calls.
 
-## Available in 0.1.0-alpha.4
+## Available in 0.5.0
 
 | Capability | Status | Current boundary |
 |---|---|---|
 | Local filesystem ingest | Available | One canonical root, one project, and one filesystem source per managed index |
 | Markdown, text, and source code | Available | Lowercase `.md`, `.markdown`, `.txt`, `.rs`, `.py`, `.ts`, `.tsx`, `.js`, `.jsx`, `.go`, `.java`, `.kt`, `.kts`, `.c`, `.h`, `.cpp`, `.hpp`, `.cc`, `.hh`, `.cxx`, `.rb`, `.cs`, `.swift`, `.php`, `.scala`, `.sh`, `.bash`, and `.sql` |
 | Exact and BM25 search | Available | `auto` and `lexical` are equivalent; there are no embeddings or vectors |
-| Immutable citations and historical `get` | Available | Evidence remains resolvable while its immutable version remains in this alpha index |
+| Immutable citations and historical `get` | Available | Evidence remains resolvable while its immutable version remains in the index |
 | Atomic generations | Available | Explicit ingest; no watcher or daemon |
 | Status and read-only doctor | Available | Diagnosis only; no repair, prune, backup, or migration command |
 | MCP stdio | Available | One global Codex registration; every server process pins one exact trusted repository |
@@ -316,7 +315,7 @@ after I explicitly approve that system change. Once Cargo is available, run
 `cargo build --locked --release` and `./target/release/hsum --version`. Then
 give me the exact `export HSUM=...` command using this checkout's absolute path
 and report the commands and results without making any other changes.
-Documentation is at https://hsum.burkankale.com/docs/0.1.0-alpha.4/ and
+Documentation is at https://hsum.burkankale.com/docs/0.5.0/ and
 https://hsum.burkankale.com/llms.txt.
 ```
 
@@ -692,7 +691,7 @@ explains every public subcode with its category, retryability, cause, fix, and
 an example, no browser or network needed. Preserve the request ID when you
 report a failure.
 
-Stable prerelease process exits:
+Process exit codes
 
 | Exit | Meaning |
 |---:|---|
@@ -708,7 +707,7 @@ Stable prerelease process exits:
 
 ## Contribute or share a use case
 
-[Documentation](https://hsum.burkankale.com/docs/0.1.0-alpha.4/) · [Propose an integration](docs/optional-integration.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Documentation](https://hsum.burkankale.com/docs/0.5.0/) · [Propose an integration](docs/optional-integration.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 A typo fix, an unfinished draft PR or one example of a confusing result is
 welcome. [Start here](CONTRIBUTING.md) or
@@ -746,17 +745,17 @@ alpha.2 source-to-test evidence map and [`TODOS.md`](TODOS.md) for the remaining
 ## Verifying a release
 
 From a clone with the release tag and the maintainer's trusted public key,
-run `git verify-tag v0.1.0-alpha.4`. The signing fingerprint is
+run `git verify-tag v0.5.0`. The signing fingerprint is
 `CC347C55B843B385653132F0C963D2D0526C0B5B`.
 
-Download the [release archive and matching .sha256 file](https://github.com/burkan2/hSUM/releases/tag/v0.1.0-alpha.4).
+Download the [release archive and matching .sha256 file](https://github.com/burkan2/hSUM/releases/tag/v0.5.0).
 The release includes a
 `SHA256SUMS` manifest plus a GitHub SBOM attestation linking each archive to the
 workflow run and commit that produced it.
 
 ```bash
-# On Linux use hsum-v0.1.0-alpha.4-x86_64-unknown-linux-gnu.tar.gz and sha256sum -c.
-asset=hsum-v0.1.0-alpha.4-aarch64-apple-darwin.zip
+# On Linux use hsum-v0.5.0-x86_64-unknown-linux-gnu.tar.gz and sha256sum -c.
+asset=hsum-v0.5.0-aarch64-apple-darwin.zip
 shasum -a 256 -c "$asset.sha256"
 gh attestation verify "$asset" --repo burkan2/hSUM \
   --predicate-type https://spdx.dev/Document/v2.3
@@ -770,11 +769,11 @@ predicate found`. Check for exit status `0`. Add
 The Syft SBOMs are component inventories, but their Rust package
 license fields are `NOASSERTION`. The repository therefore records a separate,
 deterministic
-[`Cargo`-declared license inventory](outputs/hsum-v0.1.0-alpha.4-cargo-licenses.json);
+[`Cargo`-declared license inventory](outputs/hsum-v0.5.0-cargo-licenses.json);
 the release workflow attaches that inventory and includes it in `SHA256SUMS`.
 It is review evidence, not a legal conclusion.
 
-**macOS arm64** — The alpha lacks a Developer ID signature and notarization.
+**macOS arm64** — The Mac build lacks a Developer ID signature and notarization.
 If your device requires them, skip the binary. The installer requires
 explicit acknowledgement on macOS when Gatekeeper rejects the executable.
 A tag signature and an SBOM attestation do not confer Apple approval.
