@@ -1,0 +1,7 @@
+{
+  "projectTitle": "hSUM",
+  "description": "Local code search for coding agents. The hSUM CLI and MCP server can reopen a cited passage from the local index and check whether the source file has changed.",
+  "folders": ["docs"],
+  "excludeFolders": ["docs/superpowers"],
+  "excludeFiles": ["RELEASING.md"]
+}
