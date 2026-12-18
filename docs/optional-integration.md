@@ -82,6 +82,17 @@ empty directory. This checks the server configuration and response fields.
 The client applications themselves still need a display check. Remove the
 test entry from your client when finished.
 
+**No matches?** Check `structuredContent.results`. An empty array there
+means the search found nothing. Both a hit and a miss can have `content: []`.
+
+**Switched projects?** A server name can stay the same when its binding
+changes. Keep the original project with each saved citation. In a two-project
+test, both servers listed the same four tools. The same search found `3` in
+one project and `19` in the other. Each time we switched projects, opening
+the previous citation returned JSON-RPC error `-32002`. Reconnect to the
+original project to check the quote. Repeating the search in the new project
+can silently substitute a different answer.
+
 ### Keep the exact passage in a long chat
 
 On longer files, `evidence_get` can include nearby lines from the indexed
