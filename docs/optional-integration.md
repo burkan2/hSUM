@@ -39,6 +39,49 @@ For a temporary index, set `HSUM_HOME` to a fresh absolute directory for the
 whole trial. Keep it outside the checkout. Removing that temporary index
 makes its citations unusable.
 
+## Test whether an MCP client keeps a citation
+
+**One edit, two answers.** A saved citation should still show `retryLimit = 3`
+after a fresh search finds `retryLimit = 7`. Use this test to check a client
+before recommending it to contributors.
+
+1. Create a disposable Git repository. Commit a file named `retry.ts` with
+   one line, `export const retryLimit = 3;`. Run `hsum init --dry-run`,
+   review the scope, then run `hsum init` from the repository root.
+2. Run **one** of the following commands. Use the resulting server entry in
+   your client's private settings. These commands print a configuration
+   tied to this repository. Keep the local path and binding out of Git.
+
+   | Configuration | Command | Server entry in the JSON |
+   | --- | --- | --- |
+   | Claude Code | `hsum client config claude-code` | `mcpServers.hsum` |
+   | Claude Desktop | `hsum client config claude-desktop` | `mcpServers.hsum` |
+   | Generic stdio | `hsum client config generic` | `hsum` |
+
+3. Start the server using the generated command and arguments. Call
+   `evidence_search` with `{"query":"retryLimit","limit":1}`. Save
+   `structuredContent.results[0].citation_uri` locally.
+4. Change `3` to `7` in the file, run `hsum ingest` from the repository
+   root and restart the server with the same settings.
+5. Call `evidence_get` with the saved `citation_uri` and
+   `verify_source_hash` set to `true`. Repeat the search from step 3.
+
+| Check | Expected result |
+| --- | --- |
+| Saved citation | `structuredContent.content` still contains `retryLimit = 3` |
+| File comparison | `structuredContent.source_hash_verification` is `changed` |
+| Fresh search | `retryLimit = 7` and a different citation |
+
+**Blank result?** Inspect `structuredContent` before retrying. In this
+test the server returned `content: []` alongside the complete structured
+answer. A client that displays only text blocks can show an empty result.
+
+We tested all three generated configurations with hSUM v0.5.0 on macOS
+arm64. A local JSON-RPC test client launched each server from a separate
+empty directory. This checks the server configuration and response fields.
+The client applications themselves still need a display check. Remove the
+test entry from your client when finished.
+
 ## Suggested paragraph for a contributor guide
 
 > **Optional local search.** To revisit a passage after editing [file], you
