@@ -82,6 +82,26 @@ empty directory. This checks the server configuration and response fields.
 The client applications themselves still need a display check. Remove the
 test entry from your client when finished.
 
+### Check the same result in a terminal
+
+If the client shows a blank answer, open a terminal in the same repository
+with the same local index. You can run this check without a client plugin.
+
+Before the edit in step 4, run `hsum search retryLimit --limit 1 --json`.
+Save `results[0].citation_uri`. It should match the URI from step 3 if you
+can see the MCP response. After the edit and `hsum ingest`, run these commands.
+
+```sh
+hsum get '<saved URI>' --verify-source-hash --json
+hsum search retryLimit --limit 1 --json
+```
+
+Replace `<saved URI>` with the original citation from either interface.
+The first command returns the old value (`3`) and reports `changed`.
+The second finds the current value (`7`). You can also pass the URI from
+the terminal to `evidence_get` when the client reconnects. Keep these
+URIs local. Someone reviewing your code elsewhere needs a commit link.
+
 ## Suggested paragraph for a contributor guide
 
 > **Optional local search.** To revisit a passage after editing [file], you
