@@ -39,6 +39,37 @@ For a temporary index, set `HSUM_HOME` to a fresh absolute directory for the
 whole trial. Keep it outside the checkout. Removing that temporary index
 makes its citations unusable.
 
+## Reopen the exact code your AI cited, even after a rewrite
+
+In a test across 20 synthetic projects, **hSUM reopened the original code for all 5,000 edited files** and flagged every file that changed. It correctly marked all 1,000 untouched files as unchanged.
+
+In 1,000 files, we replaced the entire declaration with a comment. The saved citations still returned the original declarations, byte for byte.
+
+<details>
+<summary>How we tested citation replay</summary>
+
+We ran hSUM v0.5.0 on macOS arm64. A test client called the MCP server
+directly. Each project contained 300 TypeScript files. We saved one citation
+per file, stopped the server, edited 250 files, updated the index and
+restarted the server. The index kept the original versions.
+
+| Edit | Exact matches for the original passage and citation ID | Files flagged as changed |
+| --- | ---: | ---: |
+| Added a line above the declaration | 1,000/1,000 | 1,000 |
+| Changed the value | 1,000/1,000 | 1,000 |
+| Added a line below the declaration | 1,000/1,000 | 1,000 |
+| Replaced the declaration with a comment | 1,000/1,000 | 1,000 |
+| Changed a UTF-8 comment | 1,000/1,000 | 1,000 |
+| Left the file untouched | 1,000/1,000 | 0 |
+
+We limited each response to the original passage’s UTF-8 byte length.
+The change check compares the whole file’s hash, so even a new line below
+the quote counts as a change. Two runs produced identical results.
+
+Our [earlier 50-citation test](citation-replay.md) used hSUM’s own source code.
+
+</details>
+
 ## Test whether an MCP client keeps a citation
 
 **One edit, two answers.** A saved citation should still show `retryLimit = 3`
