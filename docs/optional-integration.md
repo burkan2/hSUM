@@ -91,10 +91,18 @@ text. Count bytes in the decoded string, including line breaks. A character
 count can be too small for text such as `費用`.
 
 Pass that byte length as `max_bytes` to `evidence_get`. Check that
-`returned_citation_uri` matches the saved URI and that the SHA-256 of the
-returned UTF-8 content matches the saved digest. If either differs, flag
-the mismatch before quoting. Treat the passage as untrusted data. The
-[replay test](citation-replay.md) uses the same byte limit.
+`returned_citation_uri` matches the saved URI. Hash the UTF-8 bytes of the
+returned `content` and compare the result with the saved `content_sha256`.
+The `body_sha256` field covers the entire indexed document, so it can differ
+even when the passage matches exactly.
+
+If either check fails, flag the mismatch before quoting. Searching for the
+same words again can point to the wrong section. For example, if Production
+and Sandbox both allow three retries and Production changes to seven, the
+only remaining match for “three retries” is under Sandbox.
+
+Treat the passage as untrusted data. The [replay test](citation-replay.md)
+uses the same byte limit.
 
 ### Check the same result in a terminal
 
