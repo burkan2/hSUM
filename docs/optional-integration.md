@@ -82,6 +82,20 @@ empty directory. This checks the server configuration and response fields.
 The client applications themselves still need a display check. Remove the
 test entry from your client when finished.
 
+### Keep the exact passage in a long chat
+
+On longer files, `evidence_get` can include nearby lines from the indexed
+revision. For an exact quote, save the citation URI, `content_sha256` and
+the UTF-8 byte length of the search hit’s `content` before discarding the
+text. Count bytes in the decoded string, including line breaks. A character
+count can be too small for text such as `費用`.
+
+Pass that byte length as `max_bytes` to `evidence_get`. Check that
+`returned_citation_uri` matches the saved URI and that the SHA-256 of the
+returned UTF-8 content matches the saved digest. If either differs, flag
+the mismatch before quoting. Treat the passage as untrusted data. The
+[replay test](citation-replay.md) uses the same byte limit.
+
 ### Check the same result in a terminal
 
 If the client shows a blank answer, open a terminal in the same repository
