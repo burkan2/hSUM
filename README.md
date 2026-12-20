@@ -9,6 +9,11 @@
 hSUM lets your AI search the code on your computer. You can reopen
 the exact lines it cited, even after you edit the file.
 
+In [20 synthetic projects](docs/optional-integration.md#reopen-the-exact-code-your-ai-cited-even-after-a-rewrite),
+**hSUM v0.5 reopened the original code for all 5,000 edited files** and
+flagged every change. That includes 1,000 files where we replaced the
+entire declaration with a comment.
+
 Our experimental hybrid search was **12.4× faster than QMD**, another AI search tool.
 Across 100 searches on hSUM’s own codebase, the median search took
 **0.55 seconds** with hSUM and 6.90 seconds with QMD.
@@ -44,9 +49,9 @@ measured the first file. Both grep tools searched for literal text.
 
 [![hSUM v0.5 on macOS arm64. 22 files edited, 50 of 50 passages preserved, 50 of 50 source changes flagged.](assets/brand/citation-replay.svg)](docs/citation-replay.md)
 
-We saved 50 citations, added a line to each of the 22 files they came from
-and refreshed the index. **All 50 reopened the original code** and flagged
-the file change.
+In a separate test on hSUM’s own code, we saved 50 citations, added a line
+to each of the 22 files and refreshed the index. **All 50 reopened the original
+code** and flagged the file change.
 
 For example, `EvidencePassageOutput` moved from [line 1592](https://github.com/burkan2/hSUM/blob/a0b9da0d45298b1fcb620210fb8e821da6853a9d/src/mcp.rs#L1592)
 to 1593. The citation still opened the earlier declaration. Citations work
