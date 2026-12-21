@@ -23,6 +23,17 @@ a text search tool. We counted a match when at least one of the first ten
 results was relevant. hSUM found one in **73 of 100** searches, QMD in 57
 and ripgrep in 33.
 
+## OpenClaw merged two of our fixes into MCPorter
+
+Peter Steinberger credited @burkan2 in [**MCPorter #569**](https://github.com/openclaw/mcporter/pull/569).
+
+We ran five hSUM searches through MCPorter. All five succeeded, but log
+messages broke the JSON output every time. With [our first fix](https://github.com/openclaw/mcporter/pull/557),
+**all five results parsed cleanly**. [Our second fix](https://github.com/openclaw/mcporter/pull/558)
+eliminated four false warnings about Rust types in a single search.
+
+Other merged contributions · [mcp-ts #210](https://github.com/zonlabs/mcp-ts/pull/210) · [UXC #514](https://github.com/holon-run/uxc/pull/514)
+
 ## v0.5 keyword search
 
 v0.5 uses keyword search. Hybrid search is experimental.
