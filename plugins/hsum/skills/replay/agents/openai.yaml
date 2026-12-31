@@ -1,0 +1,4 @@
+interface:
+  display_name: "Recheck an hSUM citation"
+  short_description: "Compare cited code with the current source"
+  default_prompt: "Use $hsum:replay to check a saved citation after an edit."

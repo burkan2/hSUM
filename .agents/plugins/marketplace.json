@@ -1,0 +1,12 @@
+{
+  "name": "hsum-local",
+  "interface": {"displayName": "hSUM"},
+  "plugins": [
+    {
+      "name": "hsum",
+      "source": {"source": "local", "path": "./plugins/hsum"},
+      "policy": {"installation": "AVAILABLE"},
+      "category": "Developer Tools"
+    }
+  ]
+}
