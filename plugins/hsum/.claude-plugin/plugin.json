@@ -1,0 +1,8 @@
+{
+  "name": "hsum",
+  "version": "0.1.0",
+  "description": "Check a saved hSUM citation against current code with an existing hSUM MCP connection.",
+  "author": {
+    "name": "hSUM"
+  }
+}

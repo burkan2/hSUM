@@ -1,0 +1,19 @@
+{
+  "name": "hsum-local",
+  "owner": {
+    "name": "hSUM"
+  },
+  "plugins": [
+    {
+      "name": "hsum",
+      "source": "./plugins/hsum",
+      "description": "Reopen a saved hSUM citation and compare it with the current source.",
+      "author": {
+        "name": "hSUM"
+      }
+    }
+  ],
+  "metadata": {
+    "description": "Recheck earlier code citations with hSUM."
+  }
+}
