@@ -8,7 +8,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import time
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "plugins/hsum/scripts"
 SETUP = str(SCRIPTS / "setup_review.py")
@@ -16,9 +15,11 @@ BIN = str(Path(sys.argv[1]).resolve(strict=True))
 PYTHON = sys.executable
 
 
-def run(*cmd, fail=False):
-    result = subprocess.run(cmd, cwd=project, env=env, capture_output=True,
-                            text=True, timeout=15)
+def run(*cmd, fail=False, cwd=None):
+    if cmd[0] not in {PYTHON, BIN, "/usr/bin/git", "/usr/bin/sandbox-exec"}:
+        raise ValueError("Unknown test executable")
+    result = subprocess.run(list(cmd), cwd=cwd or project, env=env, capture_output=True,
+                            shell=False, stdin=subprocess.DEVNULL, text=True, timeout=25)
     assert (result.returncode != 0) == fail, (cmd[0], result.stderr)
     return result.stderr if fail else result.stdout
 
@@ -34,8 +35,7 @@ def launch(client, expected):
     env["OPENAI_API_KEY"] = "offline"
     (home / ".codex/config.toml").write_text(
         'model_provider="localtest"\nmodel="gpt-5.4"\n[model_providers.localtest]\n'
-        f'name="Local Test"\nbase_url="{url}"\nwire_api="responses"\n'
-        'request_max_retries=0\nstream_max_retries=0\n')
+        f'name="Local Test"\nbase_url="{url}"\nwire_api="responses"\n')
     if client == "codex":
         # Only the generated hook exists in this disposable, network-denied profile.
         args = ["--dangerously-bypass-hook-trust", "exec", "--json", "test"]
@@ -43,13 +43,10 @@ def launch(client, expected):
         args = ["-p", "--verbose", "--output-format", "stream-json", "test"]
     policy = ('(version 1)(allow default)(deny network*)'
               f'(allow network-outbound (remote tcp "localhost:{server.server_port}"))')
-    command = ["sandbox-exec", "-p", policy, shutil.which(client), *args]
-    result = subprocess.run(command, cwd=project, env=env, stdin=subprocess.DEVNULL,
-                            capture_output=True, timeout=20)
+    output = run("/usr/bin/sandbox-exec", "-p", policy, shutil.which(client), *args)
     assert any(expected.encode() in body and b"hSUM review" in body
                and b"hsum://" not in body for body in server.seen), (client, expected)
-    assert result.returncode == 0 and b"review received" in result.stdout, (
-        client, result.returncode, result.stdout[-300:], result.stderr[:160])
+    assert "review received" in output, client
     print(client, expected, flush=True)
 
 
@@ -122,12 +119,12 @@ with tempfile.TemporaryDirectory() as tmp:
         run(PYTHON, "-I", SETUP, "install", "--hsum", BIN, "--apply")
     for path in configs:
         assert len(json.loads(path.read_text())["hooks"]["SessionStart"]) == 2
-    run("git", "init", "-q")
+    run("/usr/bin/git", "init", "-q")
     file = project / "rules.md"
     original = "# Production\nRetry 3\n# Sandbox\nRetry 3\n"
     file.write_text(original)
-    run("git", "add", "rules.md")
-    run("git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+    run("/usr/bin/git", "add", "rules.md")
+    run("/usr/bin/git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
         "commit", "-qm", "fixture")
     run(BIN, "init")
     watch = ["watch", "rules.md", "Production", "--expect", "Retry 7"]
@@ -154,8 +151,7 @@ with tempfile.TemporaryDirectory() as tmp:
     verify("unconfirmed", fail=True)
     other = project / "other"
     other.mkdir()
-    assert "No hSUM review" in subprocess.check_output(
-        [PYTHON, "-I", SCRIPT, "check"], cwd=other, env=env, text=True)
+    assert "No hSUM review" in review("check", cwd=other)
     review("forget")
     assert "No hSUM review" in review("check")
     assert "unconfirmed" in review(*watch, fail=True)

@@ -40,7 +40,13 @@ def pinned_binary(root):
 
 
 def api(binary, *args):
-    result = subprocess.run([binary, *args, "--json"], stdin=subprocess.DEVNULL,
+    require(args[0] in {"context", "get", "search"})
+    require(all(isinstance(arg, str) and "\0" not in arg for arg in args))
+    if args[0] == "get":
+        require(args[1].startswith("hsum://v1/"))
+    if args[0] == "search":
+        require(not args[1].startswith("-"))
+    result = subprocess.run([binary, *args, "--json"], shell=False, stdin=subprocess.DEVNULL,
                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                             check=True, timeout=max(0.1, DEADLINE - time.monotonic()))
     return json.loads(result.stdout)

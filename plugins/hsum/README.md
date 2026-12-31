@@ -40,7 +40,7 @@ To reproduce the client test on macOS, run `python3 -I scripts/test_review.py /a
 
 ## Install in Codex
 
-Review [the skill](skills/replay/SKILL.md) and [plugin manifest](.codex-plugin/plugin.json) first. From the root of this checkout, run the following commands. They add a local plugin source and enable the skill in your Codex home. Keep the checkout available for updates.
+Review [the skill](skills/replay/) and [plugin manifest](.codex-plugin/plugin.json) first. From the root of this checkout, run the following commands. They add a local plugin source and enable the skill in your Codex home. Keep the checkout available for updates.
 
 ```sh
 codex plugin marketplace add "$PWD"
@@ -52,7 +52,7 @@ Start a new Codex session in a project with hSUM connected. Keep citation URIs a
 
 ## Install in Claude Code
 
-Review the [Claude Code manifest](.claude-plugin/plugin.json) and [skill](skills/replay/SKILL.md). From the root of this checkout, run these commands.
+Review the [Claude Code manifest](.claude-plugin/plugin.json) and [skill](skills/replay/). From the root of this checkout, run these commands.
 
 ```sh
 claude plugin marketplace add "$PWD"
