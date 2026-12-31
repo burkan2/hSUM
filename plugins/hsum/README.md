@@ -4,6 +4,40 @@ Production and Sandbox both allow three retries. Production changes to seven. Th
 
 **Use `$hsum:replay` in Codex or `/hsum:replay` in Claude Code to check the original passage and the current source separately.** The skill needs an existing hSUM MCP connection. It never activates a project or refreshes the index.
 
+## Automatically recheck a finding in both clients
+
+**Choose a finding once. Codex and Claude Code recheck it on the next session at that project root.** No citation to copy. A change elsewhere in the file leaves the finding open. An exact replacement can be checked separately.
+
+This optional macOS setup uses Python 3.9+ and hSUM 0.5.0. It works independently of the MCP skill. Review the [setup](scripts/setup_review.py) and [checker](scripts/review.py) first. From the hSUM checkout, preview the two settings changes, then apply them.
+
+```sh
+python3 -I plugins/hsum/scripts/setup_review.py install
+python3 -I plugins/hsum/scripts/setup_review.py install --apply
+```
+
+This adds a SessionStart command to Codex hooks.json and Claude Code settings.json in the selected user profiles. It preserves other entries and saves private backups in `~/.local/share/hsum-review`. Restart your clients and approve the reviewed hook if prompted. A disabled or untrusted hook cannot report a result.
+
+In an already indexed project, choose a unique heading or symbol on a stable line. For example, suppose rules.md starts with `# Production` followed by `Retry 3`. From the project root, ask the replay skill to watch Production in rules.md for the exact next line `Retry 7`, or run
+
+```sh
+python3 -I ~/.local/share/hsum-review/review.py watch rules.md Production --expect 'Retry 7'
+```
+
+Setup pins the hSUM executable and its digest. Use a trusted hSUM on PATH or pass `--hsum /absolute/path/to/hsum` to both install commands. Use a binary outside the watched repository. Rerun setup after upgrading hSUM. For a longer block omit `--expect` and set `--lines 5` to compare the anchor and four following lines. Avoid sensitive text in arguments or shell history.
+
+After edits, refresh the index with `hsum ingest` using the same binary and project. Start a new session at the original root. The hook sends only a fixed status to the assistant. Ask “What happened to my watched finding?” if it doesn't mention the check. Use `check` during an existing session.
+
+```sh
+python3 -I ~/.local/share/hsum-review/review.py check
+python3 -I ~/.local/share/hsum-review/review.py forget
+```
+
+One baseline per root is shared between both clients until you forget it. The private record contains the binding, file, anchor, range, citation and optional expected-line digest. The hook never ingests, edits source, or replaces the baseline. Use a unique anchor within the first 1,200 bytes of a matching passage, with complete newline-terminated lines. A moved anchor, ambiguous results, missing revision or stale index can yield “unconfirmed.” Matching text alone cannot prove correct behavior.
+
+To uninstall, forget any unwanted baselines first. From the checkout run `python3 -I plugins/hsum/scripts/setup_review.py remove --apply` with the same profiles and interpreter. Normal plugin removal leaves this separate hook in place. Backups and any remaining review records stay private on disk.
+
+To reproduce the client test on macOS, run `python3 -I scripts/test_review.py /absolute/path/to/hsum --clients` from the checkout. It creates disposable profiles, trusts only test hooks there and allows each client to reach only a local test model endpoint. The test inspects the incoming model request and returns a fixed response. Omit `--clients` for just the local helper checks.
+
 ## Install in Codex
 
 Review [the skill](skills/replay/SKILL.md) and [plugin manifest](.codex-plugin/plugin.json) first. From the root of this checkout, run the following commands. They add a local plugin source and enable the skill in your Codex home. Keep the checkout available for updates.
