@@ -1,0 +1,11 @@
+{
+  "name": "hsum",
+  "version": "0.1.0",
+  "description": "Reopen a saved hSUM citation and compare it with the current source in Codex.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "hSUM Replay",
+    "shortDescription": "Compare cited code with the current source",
+    "category": "Developer Tools"
+  }
+}

@@ -1,5 +1,5 @@
 ---
-name: hsum-replay
+name: replay
 description: Use when reviewing an earlier hSUM citation after a code edit, or checking whether a saved code quote still belongs to the same function or section.
 ---
 
