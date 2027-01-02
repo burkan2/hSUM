@@ -414,6 +414,26 @@ fn artifacts_trust_and_client_config_keep_output_channels_clean() {
             .is_ok()
     );
 
+    let gemini = run(
+        home.path(),
+        repository.path(),
+        &["client", "config", "gemini-cli", "--format", "json"],
+    );
+    assert!(gemini.status.success());
+    let settings: Value = serde_json::from_slice(&gemini.stdout).unwrap();
+    assert_eq!(settings, serde_json::json!({"mcpServers": config_json}));
+    assert!(!repository.path().join(".gemini").exists());
+    let probe = run(
+        home.path(),
+        repository.path(),
+        &["client", "doctor", "gemini-cli"],
+    );
+    assert!(
+        probe.status.success(),
+        "{}",
+        String::from_utf8_lossy(&probe.stderr)
+    );
+
     let toml_config = run(
         home.path(),
         repository.path(),
