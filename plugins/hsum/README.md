@@ -6,18 +6,43 @@ Production and Sandbox both allow three retries. Production changes to seven. Th
 
 ## Automatically recheck a finding in both clients
 
-**Choose a finding once. Codex and Claude Code recheck it on the next session at that project root.** No citation to copy. A change elsewhere in the file leaves the finding open. An exact replacement can be checked separately.
+**Did the fix stick?** Mark the code once. After you refresh the index, Codex or Claude Code rechecks it when you open a new session. You can switch between them without copying a citation.
 
-This optional macOS setup uses Python 3.9+ and hSUM 0.5.0. It works independently of the MCP skill. Review the [setup](scripts/setup_review.py) and [checker](scripts/review.py) first. From the hSUM checkout, preview the two settings changes, then apply them.
+### Set up on an Apple silicon Mac
+
+Use Git, Python 3.9+ and a [verified hSUM 0.5.0 binary](../../README.md#verifying-a-release) on your PATH. The Mac binary lacks Developer ID signing and notarization. The release source archive predates the review scripts. Get them from the main branch. This check works without MCP or the optional skill.
+
+```sh
+hsum --version
+git clone --depth 1 --branch main https://github.com/burkan2/hSUM.git hsum-review
+cd hsum-review
+```
+
+Review the [setup](scripts/setup_review.py) and [checker](scripts/review.py). Preview the changes to both user profiles.
 
 ```sh
 python3 -I plugins/hsum/scripts/setup_review.py install
+```
+
+If you agree, install the session hook in Codex hooks.json and Claude Code settings.json. Setup preserves other entries and saves private backups in `~/.local/share/hsum-review`.
+
+```sh
 python3 -I plugins/hsum/scripts/setup_review.py install --apply
 ```
 
-This adds a SessionStart command to Codex hooks.json and Claude Code settings.json in the selected user profiles. It preserves other entries and saves private backups in `~/.local/share/hsum-review`. Restart your clients and approve the reviewed hook if prompted. A disabled or untrusted hook cannot report a result.
+Restart the clients and approve the reviewed hook if prompted. A disabled or untrusted hook cannot report a result.
 
-In an already indexed project, choose a unique heading or symbol on a stable line. For example, suppose rules.md starts with `# Production` followed by `Retry 3`. From the project root, ask the replay skill to watch Production in rules.md for the exact next line `Retry 7`, or run
+### Watch one open review comment
+
+Switch to the root of a project you have permission to index. If it's new to hSUM, run `hsum init --dry-run` to review the scope. Only run `hsum init` if you want local copies of those files in your user directory.
+
+Pick a stable, unique heading or function declaration. Replace the file and anchor below with yours. This example watches five lines in hSUM's own checkout.
+
+```sh
+python3 -I ~/.local/share/hsum-review/review.py watch plugins/hsum/scripts/review.py 'def api(binary, *args):' --lines 5
+```
+
+Know the exact replacement? For a file with `# Production` followed by `Retry 3`, use this **instead** to check for `Retry 7` on the next line.
 
 ```sh
 python3 -I ~/.local/share/hsum-review/review.py watch rules.md Production --expect 'Retry 7'
@@ -25,14 +50,27 @@ python3 -I ~/.local/share/hsum-review/review.py watch rules.md Production --expe
 
 Setup pins the hSUM executable and its digest. Use a trusted hSUM on PATH or pass `--hsum /absolute/path/to/hsum` to both install commands. Use a binary outside the watched repository. Rerun setup after upgrading hSUM. For a longer block omit `--expect` and set `--lines 5` to compare the anchor and four following lines. Avoid sensitive text in arguments or shell history.
 
+### Check the next revision
+
 After edits, refresh the index with `hsum ingest` using the same binary and project. Start a new session at the original root. The hook sends only a fixed status to the assistant. Ask “What happened to my watched finding?” if it doesn't mention the check. Use `check` during an existing session.
 
 ```sh
 python3 -I ~/.local/share/hsum-review/review.py check
+```
+
+Keep the watch for the next edit. If someone undoes the fix, refresh the index and open another session to check the same lines again.
+
+**Switching to a different finding?** Clear the current watch at that root before choosing another.
+
+```sh
 python3 -I ~/.local/share/hsum-review/review.py forget
 ```
 
 One baseline per root is shared between both clients until you forget it. The private record contains the binding, file, anchor, range, citation and optional expected-line digest. The hook never ingests, edits source, or replaces the baseline. Use a unique anchor within the first 1,200 bytes of a matching passage, with complete newline-terminated lines. A moved anchor, ambiguous results, missing revision or stale index can yield “unconfirmed.” Matching text alone cannot prove correct behavior.
+
+[Tell us how your review went](https://github.com/burkan2/hSUM/issues/25). Include the client, version and first result or blocker. If you tried a second task, did the check change your decision? Leave out code, paths, logs and citations.
+
+### Remove the review hook
 
 To uninstall, forget any unwanted baselines first. From the checkout run `python3 -I plugins/hsum/scripts/setup_review.py remove --apply` with the same profiles and interpreter. Normal plugin removal leaves this separate hook in place. Backups and any remaining review records stay private on disk.
 
