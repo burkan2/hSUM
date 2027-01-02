@@ -107,6 +107,44 @@ before recommending it to contributors.
 test the server returned `content: []` alongside the complete structured
 answer. A client that displays only text blocks can show an empty result.
 
+<details>
+<summary>Test whether your client can tell a match from an empty result</summary>
+
+In five pairs of searches on a synthetic Markdown runbook, hSUM v0.5.0
+found one passage for `checkout` and none for `nonexistentSentinel`.
+All ten calls returned `content: []`. If your client checks only that
+array, it loses the difference.
+
+Pass each object below to your client's tool result handler. These
+[reduced examples](https://github.com/gke-labs/kubectl-ai/issues/763)
+leave out citation metadata so you can test the handler without a server.
+
+```json
+[
+  {
+    "content": [],
+    "structuredContent": {
+      "results": [{"name": "checkout", "replicas": 3}]
+    }
+  },
+  {"content": [], "structuredContent": {"results": []}},
+  {"content": [], "structuredContent": {}},
+  {"content": []}
+]
+```
+
+1. The first result should show `checkout` and its three replicas.
+2. The second should show an empty results list.
+3. The third should preserve the empty object `{}`.
+4. Only the fourth lacks both text and structured data. Use your
+   client's missing-output message here.
+
+Check for the presence of `structuredContent` before testing whether
+it holds any values. In Python, for example, `if result.get("structuredContent")`
+would treat the last two cases alike.
+
+</details>
+
 We tested all three generated configurations with hSUM v0.5.0 on macOS
 arm64. A local JSON-RPC test client launched each server from a separate
 empty directory. This checks the server configuration and response fields.
