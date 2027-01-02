@@ -240,8 +240,20 @@ workspace-dynamic; other clients remain binding-pinned:
 "$HSUM" client config codex --format toml
 "$HSUM" client config claude-code             # Claude Code
 "$HSUM" client config claude-desktop          # Claude Desktop
+"$HSUM" client config gemini-cli              # Gemini CLI
 "$HSUM" client config generic                 # anything MCP-capable
 ```
+
+**Check a citation after an edit in Gemini CLI.** From the initialized project,
+run `hsum client doctor gemini-cli` to test the local server. Merge the
+generated `mcpServers.hsum` entry into the project’s `.gemini/settings.json`.
+Keep the machine-specific path and binding out of version control. In a
+project you trust, run `gemini mcp list` and look for **Connected**.
+
+Ask Gemini to find a line with `evidence_search` and keep its citation.
+Edit that line, run `hsum ingest`, then ask Gemini to reopen the original
+citation with `evidence_get` and verify the source hash. Compare the saved
+passage with a fresh search.
 
 The server exposes exactly four read-only tools: `evidence_search`,
 `evidence_get`, `evidence_project`, and `evidence_status`. It marks every
@@ -400,7 +412,7 @@ The current candidate exposes only the following command graph:
 | `hsum status` | Human status/problems or one JSON document |
 | `hsum doctor` | Read-only human integrity diagnosis |
 | `hsum context` | Human selection details or one JSON document |
-| `hsum client config CLIENT` | Copyable JSON or TOML for `codex`, `claude-code`, `claude-desktop`, or `generic` |
+| `hsum client config CLIENT` | Copyable JSON or TOML for `codex`, `claude-code`, `claude-desktop`, `gemini-cli`, or `generic` |
 | `hsum client doctor CLIENT` | Validate the generated configuration with a real empty-directory MCP probe |
 | `hsum help error SUBCODE` | Offline explanation of one stable public error subcode |
 | `hsum completions SHELL` | Completion text on stdout for `bash`, `zsh`, `fish`, `powershell`, or `elvish` |

@@ -964,9 +964,10 @@ fn run_client_doctor(
                 .clone()
                 .unwrap_or_else(|| context.source_root.clone()),
         )?,
-        ClientKind::ClaudeCode | ClientKind::ClaudeDesktop | ClientKind::Generic => {
-            run_client_stdio_probe(&launch, context.project_id.to_string())?
-        }
+        ClientKind::ClaudeCode
+        | ClientKind::ClaudeDesktop
+        | ClientKind::GeminiCli
+        | ClientKind::Generic => run_client_stdio_probe(&launch, context.project_id.to_string())?,
     };
 
     let mut output = String::new();
@@ -1581,7 +1582,9 @@ fn validate_client_launch_config(
 ) -> Result<ClientLaunchConfig, RuntimeFailure> {
     let server = match client {
         ClientKind::Codex => config.pointer("/mcp_servers/hsum"),
-        ClientKind::ClaudeCode | ClientKind::ClaudeDesktop => config.pointer("/mcpServers/hsum"),
+        ClientKind::ClaudeCode | ClientKind::ClaudeDesktop | ClientKind::GeminiCli => {
+            config.pointer("/mcpServers/hsum")
+        }
         ClientKind::Generic => config.pointer("/hsum"),
     }
     .ok_or_else(|| {
@@ -1628,7 +1631,10 @@ fn validate_client_launch_config(
         })?;
     let expected_arguments = match client {
         ClientKind::Codex => vec!["mcp".to_owned()],
-        ClientKind::ClaudeCode | ClientKind::ClaudeDesktop | ClientKind::Generic => {
+        ClientKind::ClaudeCode
+        | ClientKind::ClaudeDesktop
+        | ClientKind::GeminiCli
+        | ClientKind::Generic => {
             vec![
                 "mcp".to_owned(),
                 "--binding".to_owned(),
@@ -3117,7 +3123,10 @@ impl ContextJson {
 fn client_config_value(client: ClientKind, executable: &Path, binding: &str) -> Value {
     let arguments = match client {
         ClientKind::Codex => json!(["mcp"]),
-        ClientKind::ClaudeCode | ClientKind::ClaudeDesktop | ClientKind::Generic => {
+        ClientKind::ClaudeCode
+        | ClientKind::ClaudeDesktop
+        | ClientKind::GeminiCli
+        | ClientKind::Generic => {
             json!(["mcp", "--binding", binding])
         }
     };
@@ -3127,7 +3136,7 @@ fn client_config_value(client: ClientKind, executable: &Path, binding: &str) -> 
     });
     match client {
         ClientKind::Codex => json!({"mcp_servers": {"hsum": server}}),
-        ClientKind::ClaudeCode | ClientKind::ClaudeDesktop => {
+        ClientKind::ClaudeCode | ClientKind::ClaudeDesktop | ClientKind::GeminiCli => {
             json!({"mcpServers": {"hsum": server}})
         }
         ClientKind::Generic => json!({"hsum": server}),
@@ -3280,6 +3289,7 @@ fn client_kind(client: ClientKind) -> &'static str {
         ClientKind::Codex => "codex",
         ClientKind::ClaudeCode => "claude-code",
         ClientKind::ClaudeDesktop => "claude-desktop",
+        ClientKind::GeminiCli => "gemini-cli",
         ClientKind::Generic => "generic",
     }
 }

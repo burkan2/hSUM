@@ -363,6 +363,7 @@ pub enum ClientKind {
     Codex,
     ClaudeCode,
     ClaudeDesktop,
+    GeminiCli,
     Generic,
 }
 
